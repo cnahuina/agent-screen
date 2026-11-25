@@ -1,0 +1,421 @@
+<header class="intro">
+  <p class="eyebrow">POC · Angular 19 · Bricks 1.4.6</p>
+  <h1 class="intro__title">Fábrica de pantallas Bricks</h1>
+  <p class="intro__text">
+    Un orquestador y tres agentes convierten un frame de Figma en una pantalla construida con componentes y tokens
+    de Bricks. Se lanza con <code>/generate-screen &lt;url-del-frame&gt;</code> y termina con la pantalla publicada,
+    su ficha y un informe.
+  </p>
+  <nav class="intro__nav" aria-label="Secciones de la página">
+    <a href="#arquitectura" (click)="$event.preventDefault(); scrollTo('arquitectura')">Arquitectura</a>
+    <a href="#pantallas" (click)="$event.preventDefault(); scrollTo('pantallas')">Pantallas generadas ({{ reports.length }})</a>
+    <a href="#flujo" (click)="$event.preventDefault(); openFlow()">Ver flujo animado</a>
+  </nav>
+</header>
+
+<!-- ================= Arquitectura ================= -->
+<section id="arquitectura" class="bloque" aria-labelledby="arq-title">
+  <div class="bloque__cabecera">
+    <div>
+      <h2 id="arq-title" class="bloque__title">Arquitectura</h2>
+      <p class="bloque__text">
+        Elige una etapa para ver qué recibe, qué hace, con qué herramientas y qué entrega. Los agentes no escriben
+        código: solo el orquestador modifica la app.
+      </p>
+    </div>
+    <div class="bloque__acciones">
+      <bds-button
+        class="animacion__boton"
+        variant="primary"
+        size="small"
+        text="Ver flujo animado"
+        (click)="openFlow()"
+      ></bds-button>
+      <bds-button
+        class="recorrido__boton"
+        [variant]="touring() ? 'primary' : 'secondary'"
+        size="small"
+        [text]="touring() ? 'Detener recorrido' : 'Recorrer el flujo'"
+        (click)="toggleTour()"
+      ></bds-button>
+    </div>
+  </div>
+
+  <div class="tuberia" role="tablist" aria-label="Etapas del flujo" aria-orientation="horizontal">
+    @for (s of stages; track s.id; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="nodo"
+        [id]="'etapa-tab-' + s.id"
+        [class.nodo--activo]="i === selected()"
+        [class.nodo--hecho]="i < selected()"
+        [class.nodo--orquestador]="s.kind === 'orquestador'"
+        [attr.aria-selected]="i === selected()"
+        [attr.aria-controls]="'etapa-panel'"
+        [attr.tabindex]="i === selected() ? 0 : -1"
+        (click)="select(i)"
+        (keydown)="onStageKeydown($event, i)"
+      >
+        <span class="nodo__punto" aria-hidden="true">{{ i + 1 }}</span>
+        <span class="nodo__texto">
+          <span class="nodo__paso">{{ s.step.split(' · ')[1] }}</span>
+          <span class="nodo__nombre">{{ s.action }}</span>
+          <span class="nodo__actor">{{ s.kind === 'orquestador' ? 'Orquestador' : 'Agente ' + s.name }}</span>
+        </span>
+      </button>
+    }
+  </div>
+
+  @if (touring()) {
+    <div class="recorrido__progreso" aria-hidden="true">
+      <span class="recorrido__barra" [style.width.%]="((selected() + 1) / stages.length) * 100"></span>
+    </div>
+  }
+
+  <div id="etapa-panel" class="detalle" role="tabpanel" [attr.aria-labelledby]="'etapa-tab-' + stage().id" aria-live="polite">
+    <header class="detalle__cabecera">
+      <div class="detalle__titulo">
+        <span class="etapa__paso">{{ stage().step }}</span>
+        <bds-tag [variant]="stage().kind === 'agente' ? 'informative' : 'critical'" [text]="stage().kind"></bds-tag>
+      </div>
+      <h3 class="detalle__nombre">{{ stage().name }} <span class="detalle__rol">· {{ stage().role }}</span></h3>
+      <p class="detalle__resumen">{{ stage().summary }}</p>
+    </header>
+
+    <div class="detalle__flujo">
+      <div class="caja">
+        <span class="caja__etiqueta">Recibe</span>
+        <p>{{ stage().receives }}</p>
+      </div>
+      <span class="flecha" aria-hidden="true">→</span>
+      <div class="caja caja--principal">
+        <span class="caja__etiqueta">Hace</span>
+        <ul>
+          @for (item of stage().does; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <span class="flecha" aria-hidden="true">→</span>
+      <div class="caja">
+        <span class="caja__etiqueta">Entrega</span>
+        <p>{{ stage().output }}</p>
+      </div>
+    </div>
+
+    <div class="detalle__extras">
+      <div>
+        <span class="caja__etiqueta">Herramientas</span>
+        <ul class="chips">
+          @for (tool of stage().tools; track $index) {
+            <li><code>{{ tool }}</code></li>
+          }
+        </ul>
+      </div>
+      <div>
+        <span class="caja__etiqueta">Fuentes que consulta</span>
+        <ul class="chips">
+          @for (src of stageSources(); track $index) {
+            <li class="chips__fuente">{{ src.source }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <span class="caja__etiqueta">Medición</span>
+        <p class="nota">
+          @if (stage().kind === 'agente') {
+            Duración, llamadas y tokens de cada ejecución del agente quedan registrados; el informe de cada pantalla los muestra.
+          } @else {
+            Duración y tokens del orquestador se registran junto con los de los agentes; el informe de cada pantalla los muestra.
+          }
+        </p>
+      </div>
+      <div>
+        <span class="caja__etiqueta">Modelo</span>
+        <p class="modelo-etapa">{{ stage().model }}</p>
+      </div>
+      <div>
+        <span class="caja__etiqueta">Decisión humana</span>
+        @if (stage().decisions.length > 0) {
+          @for (d of stage().decisions; track $index) {
+            <p class="decision">{{ d }}</p>
+          }
+        } @else {
+          <p class="nota">Ninguna: trabaja solo y devuelve hallazgos.</p>
+        }
+      </div>
+    </div>
+
+    <div class="detalle__nav">
+      <bds-button variant="secondary" size="small" text="Anterior" [disabled]="selected() === 0" (click)="previous()"></bds-button>
+      <span class="nota">{{ selected() + 1 }} de {{ stages.length }}</span>
+      <bds-button
+        variant="secondary"
+        size="small"
+        text="Siguiente"
+        [disabled]="selected() === stages.length - 1"
+        (click)="next()"
+      ></bds-button>
+    </div>
+  </div>
+
+  <div class="bloque__cabecera">
+    <h3 class="bloque__subtitle">Fuentes de verdad</h3>
+    <bds-toggle-button-group
+      size="small"
+      [items]="sourceFilterItems"
+      [value]="sourceFilter()"
+      (bdsChange)="setSourceFilter($any($event).detail)"
+    ></bds-toggle-button-group>
+  </div>
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr><th scope="col">Para saber…</th><th scope="col">Se consulta</th><th scope="col">Cómo</th></tr>
+      </thead>
+      <tbody>
+        @for (row of visibleSources(); track row.id) {
+          <tr [class.fila--activa]="usesSource(row)">
+            <td>{{ row.question }}</td>
+            <td>{{ row.source }}</td>
+            <td>{{ row.how }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Resaltadas: las fuentes que consulta «{{ stage().name }}» ({{ stage().step }}).</p>
+</section>
+
+<!-- ================= Pantallas ================= -->
+<section id="pantallas" class="bloque" aria-labelledby="pant-title">
+  <h2 id="pant-title" class="bloque__title">Pantallas generadas</h2>
+  <p class="bloque__text">Cobertura de Bricks, tiempo de cada agente y sugerencias de cada pantalla generada con el flujo.</p>
+
+  @for (report of reports; track report.slug) {
+    <article class="informe" [attr.aria-labelledby]="'informe-' + report.slug">
+      <header class="informe__cabecera">
+        <div class="informe__titulo">
+          <h3 [id]="'informe-' + report.slug" class="informe__nombre">{{ report.title }}</h3>
+          <bds-tag [variant]="report.status.variant" [text]="report.status.text"></bds-tag>
+        </div>
+        <p class="informe__meta">
+          Frame {{ report.frame }} · generada el {{ report.date }} · <code>{{ report.route }}</code>
+        </p>
+        <div class="informe__acciones">
+          <a class="enlace" [routerLink]="report.route">Abrir pantalla</a>
+          <a class="enlace" [href]="report.figmaUrl" target="_blank" rel="noopener">Ver en Figma</a>
+        </div>
+      </header>
+
+      <div class="cifras">
+        <div class="cifra">
+          <span class="cifra__valor">{{ percent(report.codeConnect, report.totalInstances) }} %</span>
+          <span class="cifra__texto">instancias con Code Connect ({{ report.codeConnect }} de {{ report.totalInstances }})</span>
+        </div>
+        <div class="cifra">
+          <span class="cifra__valor"
+            >{{ percent(report.directBricks + report.composedBricks, report.totalInstances) }} %</span
+          >
+          <span class="cifra__texto">
+            resueltas con piezas de Bricks ({{ report.directBricks + report.composedBricks }} de {{ report.totalInstances }})
+          </span>
+        </div>
+        <div class="cifra">
+          <span class="cifra__valor">100 %</span>
+          <span class="cifra__texto">estilos con tokens y textos idénticos al diseño</span>
+        </div>
+        <div class="cifra">
+          <span class="cifra__valor">≈ {{ totalMinutes(report) }} min</span>
+          <span class="cifra__texto">de agentes medidos ({{ report.times.length }} ejecuciones)</span>
+        </div>
+        @let total = tokenTotals(report);
+        <div class="cifra">
+          <span class="cifra__valor">{{ tokens(rowTotal(total)) }}</span>
+          <span class="cifra__texto">tokens con {{ report.model.name }} ({{ tokens(total.output) }} generados)</span>
+        </div>
+      </div>
+
+      <!-- Detalle plegable: empieza contraído; la cabecera y las cifras quedan siempre visibles. -->
+      <bds-accordion class="informe__detalle" size="medium" text="Detalle: cobertura, tiempos, tokens, calidad y sugerencias">
+        <div class="informe__cuerpo">
+          <h4 class="informe__seccion">Cobertura</h4>
+          <div class="barras">
+            <bds-progress-bar
+              label="Componente Bricks directo"
+              [caption]="report.directBricks + ' de ' + report.totalInstances"
+              [value]="percent(report.directBricks, report.totalInstances)"
+            ></bds-progress-bar>
+            <bds-progress-bar
+              label="Compuestas con átomos de Bricks"
+              [caption]="report.composedBricks + ' de ' + report.totalInstances"
+              [value]="percent(report.composedBricks, report.totalInstances)"
+            ></bds-progress-bar>
+            <bds-progress-bar
+              label="CSS propio con tokens"
+              [caption]="report.ownCss + ' de ' + report.totalInstances"
+              [value]="percent(report.ownCss, report.totalInstances)"
+            ></bds-progress-bar>
+            <bds-progress-bar
+              label="Con mapeo de Code Connect"
+              [caption]="report.codeConnect + ' de ' + report.totalInstances"
+              [value]="percent(report.codeConnect, report.totalInstances)"
+            ></bds-progress-bar>
+          </div>
+          <div class="tabla">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Instancias de Figma</th>
+                  <th scope="col" class="num">N.º</th>
+                  <th scope="col">Resultado en Bricks</th>
+                  <th scope="col">Origen</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of report.coverage; track row.instances) {
+                  <tr>
+                    <td>{{ row.instances }}</td>
+                    <td class="num">{{ row.count }}</td>
+                    <td>{{ row.result }}</td>
+                    <td>{{ row.origin }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="informe__seccion">Tiempos de los agentes</h4>
+          <div class="barras">
+            @for (time of report.times; track time.agent) {
+              <bds-progress-bar
+                [label]="time.agent + ' · ' + minutes(time.minutes) + ' min'"
+                [caption]="time.detail"
+                [value]="timePercent(time.minutes)"
+              ></bds-progress-bar>
+            }
+          </div>
+          <p class="nota">Escala: la barra completa son 20 minutos. {{ report.timesNote }}</p>
+
+          <h4 class="informe__seccion">Modelo y tokens</h4>
+          <p class="modelo">
+            <bds-tag variant="informative" [text]="report.model.name"></bds-tag>
+            <code>{{ report.model.id }}</code>
+            <span class="nota">{{ report.model.note }}</span>
+          </p>
+          <div class="barras">
+            @for (row of report.tokens; track row.who) {
+              <bds-progress-bar
+                [label]="row.who + ' · ' + tokens(rowTotal(row))"
+                [caption]="row.calls + ' llamadas · ' + tokens(row.output) + ' generados'"
+                [value]="percent(rowTotal(row), rowTotal(total))"
+              ></bds-progress-bar>
+            }
+          </div>
+          <div class="tabla">
+            <table class="tabla--tokens">
+              <thead>
+                <tr>
+                  <th scope="col">Quién</th>
+                  <th scope="col" class="num">Llamadas</th>
+                  <th scope="col" class="num">Entrada nueva</th>
+                  <th scope="col" class="num">Contexto reutilizado</th>
+                  <th scope="col" class="num">Generados</th>
+                  <th scope="col" class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of report.tokens; track row.who) {
+                  <tr>
+                    <td>{{ row.who }}</td>
+                    <td class="num">{{ row.calls }}</td>
+                    <td class="num">{{ tokens(row.fresh) }}</td>
+                    <td class="num">{{ tokens(row.cached) }}</td>
+                    <td class="num">{{ tokens(row.output) }}</td>
+                    <td class="num">{{ tokens(rowTotal(row)) }}</td>
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td class="num">{{ total.calls }}</td>
+                  <td class="num">{{ tokens(total.fresh) }}</td>
+                  <td class="num">{{ tokens(total.cached) }} ({{ percent(total.cached, rowTotal(total)) }} %)</td>
+                  <td class="num">{{ tokens(total.output) }}</td>
+                  <td class="num">{{ tokens(rowTotal(total)) }}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="nota">{{ report.tokensNote }}</p>
+
+          <div class="dos-columnas">
+            <div>
+              <h4 class="informe__seccion">Verificado</h4>
+              <ul class="lista">
+                @for (item of report.verified; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </div>
+            <div>
+              <h4 class="informe__seccion">Abierto</h4>
+              <ul class="lista">
+                @for (item of report.open; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <h4 class="informe__seccion">Sugerencias</h4>
+          <ul class="sugerencias">
+            @for (s of suggestionsFor(report, false); track s.title) {
+              <li class="sugerencia">
+                <bds-tag [variant]="tagVariant(s.area)" [text]="s.area"></bds-tag>
+                <div>
+                  <p class="sugerencia__titulo">{{ s.title }}</p>
+                  <p class="sugerencia__texto">{{ s.text }}</p>
+                  @if (s.applied) {
+                    <p class="sugerencia__aplicada"><strong>Aplicada:</strong> {{ s.applied }}</p>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+
+          <h4 class="informe__seccion">Sugerencias sobre el uso de Claude</h4>
+          <ul class="sugerencias sugerencias--claude">
+            @for (s of suggestionsFor(report, true); track s.title) {
+              <li class="sugerencia">
+                <bds-tag [variant]="tagVariant(s.area)" [text]="s.area"></bds-tag>
+                <div>
+                  <p class="sugerencia__titulo">{{ s.title }}</p>
+                  <p class="sugerencia__texto">{{ s.text }}</p>
+                  @if (s.applied) {
+                    <p class="sugerencia__aplicada"><strong>Aplicada:</strong> {{ s.applied }}</p>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </bds-accordion>
+    </article>
+  }
+</section>
+
+<!-- ================= Flujo animado (modal) ================= -->
+<bds-modal
+  class="flujo-modal"
+  [open]="flowOpen()"
+  maxWidthDesktop="1104px"
+  maxWidthMobile="calc(100vw - 32px)"
+  (close)="closeFlow()"
+>
+  @if (flowOpen()) {
+    <app-flujo-animado></app-flujo-animado>
+  }
+</bds-modal>

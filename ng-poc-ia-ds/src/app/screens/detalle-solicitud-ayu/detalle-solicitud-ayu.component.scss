@@ -1,0 +1,423 @@
+@use 'tokens' as *;
+@use 'layout';
+@use 'sass:color';
+
+:host {
+  display: block;
+}
+
+// ---- Marco: header de dashboard + sidenav (frame 11915:1922) ----
+
+.marco {
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  background-color: $color-neutral-light;
+}
+
+// bds-header trae 16 px de padding; el diseño pide 12/40. Solo se ajusta el lateral (12 no tiene token).
+.marco__header {
+  flex-shrink: 0;
+
+  @media (min-width: $breakpoint-md) {
+    padding-inline: $spacing-inline-xlarge;
+  }
+}
+
+.marco__acciones {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-medium;
+}
+
+.marco__notificaciones {
+  position: relative;
+  display: inline-flex;
+}
+
+// Guía Badge: 10 px desde la esquina superior derecha del icon button medium (sin token de 10: 8 + 2).
+.marco__badge {
+  position: absolute;
+  display: flex; // sin esto el punto se apoya en la línea base y baja hasta media campana
+  inset-block-start: $spacing-inset-nano + $border-width-thin;
+  inset-inline-end: $spacing-inset-nano + $border-width-thin;
+  pointer-events: none;
+}
+
+.marco__perfil {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-nano;
+}
+
+.marco__usuario {
+  display: block;
+  padding: $border-width-thin; // el Link de Figma lleva 2 px de padding
+  line-height: 0;
+  white-space: nowrap;
+  --bds-label-color: #{$color-neutral-dark};
+}
+
+.marco__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: $icon-lg;
+  block-size: $icon-lg;
+  border-radius: $border-radius-circular;
+  background-color: $color-neutral-light;
+  --bds-glyphs-color: #{$color-neutral-dark};
+}
+
+.marco__separador {
+  block-size: $spacing-stack-large;
+  border-inline-start: $border-width-hairline solid $color-neutral-medium;
+}
+
+.marco__cuerpo {
+  display: flex;
+  flex: 1;
+  gap: $spacing-inline-large;
+  min-block-size: 0;
+  padding-inline-end: $spacing-inline-xlarge;
+}
+
+.marco__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow-y: auto;
+  padding-block-start: $spacing-stack-medium;
+  background-color: $color-neutral-lightest;
+}
+
+// ---- Contenido (Section 11915:1927 hacia abajo) ----
+
+.contenido {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.cabecera-pagina {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-inline-small;
+  padding-inline: $spacing-inline-medium;
+}
+
+.cabecera-pagina__principal {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-inline-quark;
+  min-inline-size: 0;
+}
+
+// line-height 0: el alto lo da la tipografía de Bricks, sin la línea mínima del h1.
+.cabecera-pagina__titulo {
+  margin: 0;
+  line-height: 0;
+}
+
+// Las variables de color se declaran en el host de bds-typography: deben ir en él, no en el padre.
+.cabecera-pagina__texto {
+  --bds-title-color: #{$color-neutral-dark};
+}
+
+.cabecera-detalle {
+  padding: $spacing-inset-medium;
+  border-radius: $border-radius-medium;
+  background-color: $color-neutral-lightest;
+}
+
+.cabecera-detalle__fila {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-medium;
+}
+
+.cabecera-detalle__titulo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: $spacing-inline-medium;
+  min-inline-size: 0;
+}
+
+.cabecera-detalle__nombre {
+  margin: 0;
+}
+
+.cabecera-detalle__texto {
+  --bds-subtitle-color: #{$color-neutral-darkest};
+}
+
+// bds-tabs ya es flex; aquí ocupa el alto restante para que los botones queden al fondo.
+.detalle {
+  flex: 1;
+}
+
+// En vertical, bds-tabs estira las pestañas hasta llenar el alto de la lista: alineada arriba,
+// cada pestaña conserva su alto natural (54 px en Figma).
+.detalle__pestanas {
+  align-self: flex-start;
+  padding: $spacing-inset-medium;
+}
+
+// Divider vertical 11915:1934: bds-divider solo es horizontal. Mismo color y opacidad.
+.detalle__panel {
+  border-inline-start: $border-width-hairline solid color.change($color-neutral-medium, $alpha: $opacity-04);
+}
+
+// Completa el padding interno del panel (16/16/16/24) hasta el de Figma (24/24/32/24).
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-medium;
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: $spacing-inset-nano $spacing-inset-nano $spacing-inset-small 0;
+}
+
+.seccion--vacia {
+  align-items: center;
+  justify-content: center;
+}
+
+.seccion__titulo {
+  display: flex;
+  align-items: center;
+  min-block-size: $spacing-stack-3xlarge;
+  margin: 0;
+}
+
+// 4 columnas: los campos dobles ocupan 2 (474 px en Figma) y los simples 1 (225 px).
+.campos {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: $spacing-stack-small $spacing-inline-medium;
+  margin: 0;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  gap: $spacing-stack-nano;
+  min-inline-size: 0;
+
+  dd {
+    margin: 0;
+  }
+}
+
+.campo--simple {
+  grid-column: span 1;
+}
+
+.campo--completo {
+  grid-column: 1 / -1;
+}
+
+.campo__etiqueta {
+  display: block;
+  line-height: 0;
+  --bds-label-color: #{$color-brand-primary-medium};
+}
+
+.campo__valor {
+  display: block;
+  overflow-wrap: anywhere;
+  --bds-body-color: #{$color-neutral-darkest};
+}
+
+// El icono expanded_area va dentro del bloque de texto, abajo a la derecha, como en Figma.
+.campo__descripcion {
+  position: relative;
+}
+
+.campo__ampliar {
+  position: absolute;
+  inset-block-end: $spacing-inset-nano;
+  inset-inline-end: $spacing-inset-nano;
+}
+
+.adjuntos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $spacing-inline-medium;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adjunto {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-small;
+  min-inline-size: 0;
+  padding: $spacing-inline-small;
+  border: $border-width-hairline solid $color-neutral-medium;
+  border-radius: $border-radius-medium;
+}
+
+.adjunto__icono {
+  display: flex;
+  padding: $spacing-inline-nano;
+  border-radius: $border-radius-circular;
+  background-color: $color-feedback-informative-lightest;
+  --bds-glyphs-color: #{$color-feedback-informative-medium};
+}
+
+// Icono + archivo (8 px entre ellos); la tarjeta separa este bloque de la descarga con 16 px.
+.adjunto__contenido {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: $spacing-inline-nano;
+  min-inline-size: 0;
+}
+
+// Nombre y peso en la misma línea, como en Figma.
+.adjunto__archivo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: $spacing-inline-nano;
+  min-inline-size: 0;
+}
+
+.adjunto__nombre {
+  overflow: hidden;
+  font-family: $font-family-primary, sans-serif;
+  font-size: $font-size-large;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-distant;
+  color: $color-feedback-informative-medium;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.adjunto__peso {
+  display: block;
+  flex: none;
+  --bds-body-color: #{$color-neutral-darkest};
+}
+
+.adjunto__descargar {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  --bds-glyphs-color: #{$color-neutral-darkest};
+}
+
+.seccion__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-inline-small;
+}
+
+// ---- Propuesta de adaptación (Figma solo tiene escritorio) ----
+
+// Tablet y móvil: pestañas horizontales arriba y campos en 2 columnas.
+@media (max-width: #{$breakpoint-lg - 1px}) {
+  .marco__cuerpo {
+    gap: $spacing-inline-medium;
+  }
+
+  .detalle__pestanas {
+    align-self: auto;
+    padding: 0;
+  }
+
+  .detalle__panel {
+    border-inline-start: 0;
+  }
+
+  .seccion {
+    padding: 0;
+  }
+
+  .cabecera-detalle__fila {
+    flex-wrap: wrap;
+    row-gap: $spacing-inline-small;
+  }
+
+  .campos,
+  .adjuntos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campo,
+  .campo--simple {
+    grid-column: span 1;
+  }
+
+  .campo--completo {
+    grid-column: 1 / -1;
+  }
+}
+
+// Móvil: una columna, márgenes de la rejilla de Bricks y botones a todo el ancho.
+@media (max-width: #{$breakpoint-md - 1px}) {
+  // El main ya trae el margen de página de móvil.
+  .cabecera-pagina {
+    padding-inline: 0;
+  }
+
+  .marco__cuerpo {
+    gap: 0;
+    padding-inline-end: 0;
+  }
+
+  .marco__acciones {
+    gap: $spacing-inline-small;
+  }
+
+  .marco__separador {
+    display: none;
+  }
+
+  .marco__main {
+    @include layout.page-gutter;
+  }
+
+  .cabecera-detalle {
+    padding: $spacing-inset-small;
+  }
+
+  .cabecera-detalle__fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cabecera-detalle__titulo {
+    flex-wrap: wrap;
+  }
+
+  .campos,
+  .adjuntos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adjuntos {
+    gap: $spacing-inline-small;
+  }
+
+  .seccion__acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  // El host de bds-button es fit-content: hace falta junto a width="full".
+  .seccion__acciones bds-button,
+  .cabecera-detalle__accion {
+    width: 100%;
+  }
+}

@@ -1,0 +1,620 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+p {
+  margin: 0;
+}
+
+// El modal de Bricks no limita el alto: el recorrido se desplaza por dentro.
+.flujo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-stack-small;
+  inline-size: min(1040px, calc(100vw - 64px));
+  max-block-size: calc(100dvh - 136px);
+  overflow-y: auto;
+  outline: none;
+  color: $color-neutral-darkest;
+}
+
+// ---- Cabecera ----
+
+.flujo__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-inline-small;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  font-size: $font-size-small;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-brand-primary-medium;
+}
+
+.flujo__titulo {
+  margin: 0;
+  font-size: $font-size-xlarge;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+}
+
+.flujo__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-inline-nano;
+  align-items: center;
+}
+
+// ---- Línea de tiempo ----
+
+.linea {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: $spacing-inline-quark;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linea__marca {
+  display: grid;
+  // Sin columna explícita, el botón no estira la barra cuando la fase se oculta (móvil).
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-stack-quarck;
+  inline-size: 100%;
+  padding: $spacing-inset-quarck 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: $border-width-thick solid $color-interactive2-medium;
+    outline-offset: $spacing-inset-quarck;
+  }
+}
+
+.linea__fase {
+  overflow: hidden;
+  font-size: $font-size-small;
+  color: $color-neutral-dark;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.linea__barra {
+  position: relative;
+  display: block;
+  block-size: $spacing-inset-quarck;
+  overflow: hidden;
+  border-radius: $border-radius-pill;
+  background-color: $color-neutral-light;
+}
+
+.linea__relleno {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background-color: var(--fase);
+}
+
+.linea__marca--vista .linea__barra {
+  background-color: var(--fase);
+}
+
+.linea__marca--actual .linea__fase {
+  font-weight: $font-weight-bold;
+  color: $color-neutral-darkest;
+}
+
+// Color de cada fase (línea de tiempo y etiqueta).
+.fase--inicio {
+  --fase: #{$color-neutral-dark};
+  --fase-fondo: #{$color-neutral-light};
+}
+
+.fase--analisis {
+  --fase: #{$color-feedback-informative-medium};
+  --fase-fondo: #{$color-feedback-informative-lightest};
+}
+
+.fase--mapeo {
+  --fase: #{$color-interactive2-medium};
+  --fase-fondo: #{$color-interactive2-lightest};
+}
+
+.fase--construccion {
+  --fase: #{$color-brand-primary-medium};
+  --fase-fondo: #{$color-brand-primary-lightest};
+}
+
+.fase--revision {
+  --fase: #{$color-feedback-warning-dark};
+  --fase-fondo: #{$color-feedback-warning-lightest};
+}
+
+.fase--cierre,
+.fase--resultado {
+  --fase: #{$color-feedback-success-dark};
+  --fase-fondo: #{$color-feedback-success-lightest};
+}
+
+// ---- Escenario ----
+
+.escenario {
+  display: grid;
+  gap: $spacing-stack-nano;
+  padding: $spacing-inset-xsmall;
+  border: $border-width-thin solid $color-neutral-light;
+  border-radius: $border-radius-large;
+  background-color: $color-neutral-lightest;
+}
+
+.diagrama {
+  display: none;
+  inline-size: 100%;
+  block-size: clamp(220px, 36vh, 390px);
+
+  @media (min-width: $breakpoint-md) {
+    display: block;
+  }
+}
+
+.enlace {
+  stroke: $color-neutral-light;
+  stroke-width: 2;
+  transition: stroke 300ms ease;
+}
+
+.enlace--activo {
+  stroke: $color-interactive2-light;
+  stroke-width: 3;
+}
+
+// Línea punteada que marca el camino del mensaje en curso.
+.trazo {
+  stroke: $color-interactive2-medium;
+  stroke-width: 3;
+  stroke-dasharray: 8 8;
+  animation: fluir 600ms linear infinite;
+}
+
+@keyframes fluir {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.actor {
+  opacity: 0.4;
+  transition: opacity 300ms ease;
+}
+
+.actor__caja {
+  fill: $color-neutral-lightest;
+  stroke: $color-neutral-medium;
+  stroke-width: 1.5;
+  transition: fill 300ms ease, stroke 300ms ease;
+}
+
+.actor__nombre {
+  font-size: $font-size-medium;
+  font-weight: $font-weight-bold;
+  fill: $color-neutral-darkest;
+}
+
+.actor__tipo {
+  font-size: $font-size-small;
+  fill: $color-neutral-dark;
+}
+
+.actor--activo {
+  opacity: 1;
+}
+
+.actor--agente.actor--activo .actor__caja {
+  fill: $color-interactive2-lightest;
+  stroke: $color-interactive2-medium;
+}
+
+.actor--orquestador.actor--activo .actor__caja {
+  fill: $color-brand-primary-lightest;
+  stroke: $color-brand-primary-medium;
+}
+
+.actor--persona.actor--activo .actor__caja {
+  fill: $color-feedback-warning-lightest;
+  stroke: $color-feedback-warning-dark;
+}
+
+.actor--fuente.actor--activo .actor__caja {
+  fill: $color-feedback-informative-lightest;
+  stroke: $color-feedback-informative-medium;
+}
+
+.actor--resultado.actor--activo .actor__caja {
+  fill: $color-feedback-success-lightest;
+  stroke: $color-feedback-success-dark;
+}
+
+.actor--emisor .actor__caja,
+.actor--receptor .actor__caja {
+  stroke-width: 3;
+}
+
+.actor--receptor {
+  animation: latido 900ms ease-in-out infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+// Paquete: viaja del emisor al receptor.
+.paquete {
+  animation: viaje var(--viaje, 1200ms) ease-in-out forwards;
+}
+
+// Aparece al salir y se desvanece al llegar, para no tapar el nombre de los actores.
+@keyframes viaje {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x0), var(--y0));
+  }
+
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x1), var(--y1));
+  }
+}
+
+.paquete__punto {
+  fill: $color-interactive2-medium;
+  stroke: $color-neutral-lightest;
+  stroke-width: 3;
+}
+
+.paquete__texto {
+  font-size: $font-size-small;
+  font-weight: $font-weight-semibold;
+  fill: $color-interactive2-darkest;
+  paint-order: stroke;
+  stroke: $color-neutral-lightest;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.escenario--pausado {
+  .paquete,
+  .trazo,
+  .actor--receptor {
+    animation-play-state: paused;
+  }
+}
+
+// Actores en móvil.
+.actores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-inline-quark;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $breakpoint-md) {
+    display: none;
+  }
+}
+
+.actores__item {
+  display: grid;
+  padding: $spacing-inset-nano $spacing-inset-xsmall;
+  border: $border-width-thin solid $color-neutral-light;
+  border-radius: $border-radius-medium;
+  opacity: 0.45;
+  font-size: $font-size-small;
+
+  span {
+    color: $color-neutral-dark;
+  }
+
+  &.actor--activo {
+    border-color: $color-interactive2-medium;
+    opacity: 1;
+  }
+
+  &.actor--emisor,
+  &.actor--receptor {
+    background-color: $color-interactive2-lightest;
+  }
+}
+
+.ahora {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-inline-nano;
+  justify-content: center;
+  font-size: $font-size-small;
+  color: $color-neutral-dark;
+}
+
+.actor__agente {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: $font-size-small;
+  fill: $color-interactive2-dark;
+}
+
+.ahora__agente code,
+.actores__agente {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: $font-size-small;
+  color: $color-interactive2-dark;
+}
+
+.ahora__agente {
+  margin-inline-start: auto;
+  font-weight: $font-weight-bold;
+}
+
+.ahora__ruta {
+  font-weight: $font-weight-bold;
+  color: $color-interactive2-dark;
+}
+
+// ---- Relato ----
+
+.relato {
+  display: grid;
+  gap: $spacing-stack-small;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: $spacing-inline-large;
+  }
+}
+
+.relato__texto {
+  display: grid;
+  gap: $spacing-stack-nano;
+  align-content: start;
+  font-size: $font-size-medium;
+  line-height: $line-height-distant;
+}
+
+.relato__meta {
+  display: flex;
+  gap: $spacing-inline-nano;
+  align-items: center;
+  font-size: $font-size-small;
+  color: $color-neutral-dark;
+}
+
+.fase-etiqueta {
+  padding: 0 $spacing-inset-nano;
+  border-radius: $border-radius-pill;
+  background-color: var(--fase-fondo);
+  font-weight: $font-weight-semibold;
+  color: var(--fase);
+}
+
+.relato__titulo {
+  margin: 0;
+  font-size: $font-size-large;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+}
+
+.relato__porque {
+  padding: $spacing-inset-xsmall;
+  border-inline-start: $border-width-thick solid $color-brand-primary-medium;
+  background-color: $color-brand-primary-lightest;
+}
+
+.cifras-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-inline-nano;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0 $spacing-inset-nano;
+    border: $border-width-thin solid $color-neutral-light;
+    border-radius: $border-radius-pill;
+    font-size: $font-size-small;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.relato__lateral {
+  display: grid;
+  gap: $spacing-stack-small;
+  align-content: start;
+}
+
+// Decisión: rombo + pregunta + salidas.
+.decision {
+  display: flex;
+  gap: $spacing-inline-small;
+  padding: $spacing-inset-small;
+  border: $border-width-thin solid $color-feedback-warning-light;
+  border-radius: $border-radius-large;
+  background-color: $color-feedback-warning-lightest;
+}
+
+.decision__rombo {
+  flex: none;
+  inline-size: $spacing-inset-small;
+  block-size: $spacing-inset-small;
+  margin-block-start: $spacing-inset-quarck;
+  border-radius: $border-radius-small;
+  background-color: $color-feedback-warning-dark;
+  transform: rotate(45deg);
+}
+
+.decision__cuerpo {
+  display: grid;
+  gap: $spacing-stack-nano;
+  min-inline-size: 0;
+}
+
+.decision__pregunta {
+  font-weight: $font-weight-bold;
+}
+
+.decision__quien {
+  font-size: $font-size-small;
+  color: $color-neutral-dark;
+}
+
+.decision__salidas {
+  display: grid;
+  gap: $spacing-stack-quarck;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.salida {
+  display: flex;
+  gap: $spacing-inline-nano;
+  align-items: flex-start;
+  padding: $spacing-inset-nano;
+  border: $border-width-thin solid $color-neutral-light;
+  border-radius: $border-radius-medium;
+  background-color: $color-neutral-lightest;
+  opacity: 0.55;
+  transition: opacity 300ms ease, border-color 300ms ease;
+
+  > span:last-child {
+    display: grid;
+  }
+}
+
+.salida__marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: $icon-sm;
+  block-size: $icon-sm;
+  border: $border-width-thin solid $color-neutral-medium;
+  border-radius: $border-radius-circular;
+  font-size: $font-size-small;
+  color: $color-neutral-lightest;
+}
+
+.salida__detalle {
+  font-size: $font-size-small;
+  color: $color-neutral-dark;
+}
+
+.salida--tomada {
+  border-color: $color-feedback-success-dark;
+  opacity: 1;
+
+  .salida__marca {
+    border-color: $color-feedback-success-dark;
+    background-color: $color-feedback-success-dark;
+  }
+}
+
+// Ejecución: los mensajes de la escena, en orden.
+.ejecucion__titulo {
+  margin-block-end: $spacing-stack-quarck;
+  font-size: $font-size-small;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-neutral-dark;
+}
+
+.ejecucion {
+  display: grid;
+  gap: $spacing-stack-quarck;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  display: grid;
+  padding: $spacing-inset-nano $spacing-inset-xsmall;
+  border-inline-start: $border-width-thick solid $color-neutral-light;
+  font-size: $font-size-small;
+  color: $color-neutral-dark;
+  transition: border-color 300ms ease, background-color 300ms ease;
+}
+
+.paso__ruta {
+  font-weight: $font-weight-semibold;
+}
+
+.paso--actual {
+  border-color: $color-interactive2-medium;
+  background-color: $color-interactive2-lightest;
+  color: $color-neutral-darkest;
+}
+
+.paso--hecho {
+  border-color: $color-feedback-success-dark;
+  color: $color-neutral-darkest;
+}
+
+// ---- Navegación ----
+
+// Siempre a mano, aunque el recorrido se desplace dentro del modal.
+.flujo__nav {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  background-color: $color-neutral-lightest;
+  display: flex;
+  gap: $spacing-inline-nano;
+  justify-content: space-between;
+  padding-block-start: $spacing-stack-nano;
+  border-block-start: $border-width-thin solid $color-neutral-light;
+}
+
+@media (max-width: #{$breakpoint-md - 1px}) {
+  .linea__fase {
+    display: none;
+  }
+
+  // Tres botones no caben a 375 px; se vuelve al inicio desde la primera marca de la línea.
+  .flujo__reiniciar {
+    display: none;
+  }
+
+  .flujo__titulo {
+    font-size: $font-size-large;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paquete {
+    animation: none;
+    transform: translate(var(--x1), var(--y1));
+  }
+
+  .trazo,
+  .actor--receptor {
+    animation: none;
+  }
+}

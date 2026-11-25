@@ -1,0 +1,41 @@
+<header class="screens__header">
+  <h1 class="screens__title">Pantallas</h1>
+  <p class="screens__intro">
+    Pantallas construidas con Bricks a partir de diseños de Figma y agentes IA.
+  </p>
+</header>
+
+@if (screens.length > 0) {
+  <ul class="screens__list">
+    @for (screen of screens; track screen.slug) {
+      <li class="screens__item">
+        <bds-card class="screens__card" maxWidth="100%">
+          <bds-card-body>
+            <h2 class="screens__card-title">{{ screen.title }}</h2>
+            <p class="screens__card-text">{{ screen.description }}</p>
+          </bds-card-body>
+          <bds-card-footer class="screens__card-actions">
+            <bds-button text="Abrir pantalla" size="small" (click)="open(screen)"></bds-button>
+            @if (screen.figmaUrl) {
+              <bds-link
+                text="Ver en Figma"
+                target="_blank"
+                rel="noopener"
+                [href]="screen.figmaUrl"
+              ></bds-link>
+            }
+          </bds-card-footer>
+        </bds-card>
+      </li>
+    }
+  </ul>
+} @else {
+  <bds-empty-state
+    class="screens__empty"
+    headline="Aún no hay pantallas"
+    text="Las pantallas que generes con Figma MCP y agentes IA aparecerán aquí."
+    primaryText="Volver al inicio"
+    [showButtonSecondary]="false"
+    (primaryButtonClick)="goHome()"
+  ></bds-empty-state>
+}

@@ -1,0 +1,198 @@
+<!-- Frame 11915:1922 -->
+<div class="marco">
+  <!-- Header 11915:1923 (Code Connect: bds-header) -->
+  <bds-header class="marco__header" [url]="logo" width="128" height="32" (pressMenu)="alternarSidenav()">
+    <div class="marco__acciones">
+      @if (!esEscritorio()) {
+        <!-- Propuesta: abre el sidenav en tablet y móvil (bds-header solo muestra su icono a ≤ 360 px). -->
+        <bds-icon-button iconText="menu" background="ghost" size="medium" (click)="alternarSidenav()"></bds-icon-button>
+      }
+      <span class="marco__notificaciones">
+        <bds-icon-button
+          iconText="notifications"
+          background="ghost"
+          size="medium"
+          (click)="abrirNotificaciones()"
+        ></bds-icon-button>
+        <bds-badge class="marco__badge" type="notification" [active]="true"></bds-badge>
+      </span>
+      <span class="marco__separador" aria-hidden="true"></span>
+      <!-- Avatar 3427:3076. bds-avatar type="icon" 1.4.6 pinta un óvalo de 66 × 34 en vez del círculo de 32
+           y convierte el nombre en enlace: se compone con bds-typography y bds-glyphs. -->
+      <span class="marco__perfil">
+        @if (!esMovil()) {
+          <bds-typography class="marco__usuario" variant="label_sm_medium_tight">{{ usuario }}</bds-typography>
+        }
+        <span class="marco__avatar" role="img" [attr.aria-label]="'Perfil de ' + usuario">
+          <bds-glyphs type="material" materialStyle="filled" name="person" size="md"></bds-glyphs>
+        </span>
+      </span>
+    </div>
+  </bds-header>
+
+  <!-- Body 11915:1924 -->
+  <div class="marco__cuerpo">
+    <!-- Sidenav 11915:1925 -->
+    <bds-sidenav
+      #sidenav
+      variant="dashboard"
+      [defaultCollapsed]="true"
+      [isOverlay]="true"
+      [top]="72"
+      [navigationList]="navegacion"
+      buttonIconFooter="home"
+      buttonTextFooter="Opción"
+      copyright="© 2024"
+      version="v.2.8.11"
+    ></bds-sidenav>
+
+    <!-- Content 11915:1926 -->
+    <main class="marco__main">
+      <div class="contenido">
+        <!-- Section 11926:8439 -->
+        <header class="cabecera-pagina">
+          <!-- Icon Button 11926:8595 (Code Connect: bds-icon-button) -->
+          <bds-icon-button
+            class="cabecera-pagina__atras"
+            iconText="keyboard_arrow_left"
+            background="fill"
+            type="circular"
+            size="medium"
+            (click)="regresar()"
+          ></bds-icon-button>
+          <div class="cabecera-pagina__principal">
+            <h1 class="cabecera-pagina__titulo">
+              <bds-typography class="cabecera-pagina__texto" [variant]="varianteTitulo()"
+                >Detalle de solicitud</bds-typography
+              >
+            </h1>
+            <!-- Breadcrumb 9:11084 (Code Connect: bds-breadcrumbs) -->
+            <bds-breadcrumbs [icon]="true" [items]="migas"></bds-breadcrumbs>
+          </div>
+        </header>
+
+        <!-- Header 11915:1928 -->
+        <section class="cabecera-detalle" aria-labelledby="solicitud-nombre">
+          <div class="cabecera-detalle__fila">
+            <div class="cabecera-detalle__titulo">
+              <h2 id="solicitud-nombre" class="cabecera-detalle__nombre">
+                <bds-typography class="cabecera-detalle__texto" variant="subtitle_xxl">Solicitud ABC123</bds-typography>
+              </h2>
+              <bds-tag variant="warning" text="Pendiente"></bds-tag>
+            </div>
+            <bds-button
+              class="cabecera-detalle__accion"
+              variant="primary"
+              size="medium"
+              text="Enviar solución"
+              [width]="anchoBotonCabecera()"
+              [disabled]="true"
+            ></bds-button>
+          </div>
+        </section>
+
+        <!-- Content 11915:1929 / Tabs 11920:5513 (Code Connect: bds-tabs) -->
+        <bds-tabs class="detalle" [direction]="direccionPestanas()" [selectedIndex]="0">
+          <bds-tab-list class="detalle__pestanas">
+            <bds-tab label="Datos generales"></bds-tab>
+            <bds-tab label="Solución"></bds-tab>
+          </bds-tab-list>
+
+          <!-- Sección 11915:1935; el borde izquierdo es el Divider vertical 11915:1934 -->
+          <bds-tab-panel class="detalle__panel">
+            <div class="seccion">
+              <h3 class="seccion__titulo">
+                <bds-typography variant="subtitle_xl">Datos generales</bds-typography>
+              </h3>
+
+              <!-- Inputs 11915:1937 en estado «Completed»: solo lectura -->
+              <dl class="campos">
+                @for (campo of campos; track campo.etiqueta) {
+                  <div class="campo" [class.campo--simple]="campo.ancho === 'simple'">
+                    <dt>
+                      <bds-typography class="campo__etiqueta" variant="label_xxs_medium_distant">{{
+                        campo.etiqueta
+                      }}</bds-typography>
+                    </dt>
+                    <dd>
+                      <bds-typography class="campo__valor" variant="body_sm_medium">{{ campo.valor }}</bds-typography>
+                    </dd>
+                  </div>
+                }
+
+                <!-- Text Area 11915:1949 -->
+                <div class="campo campo--completo">
+                  <dt>
+                    <bds-typography class="campo__etiqueta" variant="label_xxs_medium_distant">Descripción</bds-typography>
+                  </dt>
+                  <dd class="campo__descripcion">
+                    <bds-typography class="campo__valor" variant="body_sm_medium">{{ descripcion }}</bds-typography>
+                    <img class="campo__ampliar" [src]="iconoAmpliar" alt="" width="16" height="16" />
+                  </dd>
+                </div>
+
+                <!-- Adjuntos 11915:1950 -->
+                <div class="campo campo--completo">
+                  <dt>
+                    <bds-typography class="campo__etiqueta" variant="label_xxs_medium_distant">Adjuntos</bds-typography>
+                  </dt>
+                  <dd>
+                    <ul class="adjuntos">
+                      @for (adjunto of adjuntos; track $index) {
+                        <!-- File-Small 11915:1955 / 1956 / 1957 -->
+                        <li class="adjunto">
+                          <span class="adjunto__contenido">
+                            <span class="adjunto__icono">
+                              <bds-glyphs type="material" materialStyle="outlined" name="insert_drive_file" size="lg"></bds-glyphs>
+                            </span>
+                            <span class="adjunto__archivo">
+                              <span class="adjunto__nombre">{{ adjunto.nombre }}</span>
+                              <bds-typography class="adjunto__peso" variant="body_xs_medium">{{ adjunto.peso }}</bds-typography>
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            class="adjunto__descargar"
+                            [attr.aria-label]="'Descargar ' + adjunto.nombre"
+                            (click)="descargar(adjunto)"
+                          >
+                            <bds-glyphs type="material" materialStyle="outlined" name="file_download" size="md"></bds-glyphs>
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+
+              <!-- Buttons 11920:7580 -->
+              <div class="seccion__acciones">
+                <bds-button
+                  variant="secondary"
+                  size="medium"
+                  text="Cancelar"
+                  [width]="anchoBotonPie()"
+                  (click)="cancelar()"
+                ></bds-button>
+                <bds-button
+                  variant="primary"
+                  size="medium"
+                  text="Guardar"
+                  [width]="anchoBotonPie()"
+                  (click)="guardar()"
+                ></bds-button>
+              </div>
+            </div>
+          </bds-tab-panel>
+
+          <!-- «Solución»: sin diseño en Figma; estado vacío de Bricks con texto provisional. -->
+          <bds-tab-panel class="detalle__panel">
+            <div class="seccion seccion--vacia">
+              <bds-empty-state headline="Aún no hay una solución registrada" [showActions]="false"></bds-empty-state>
+            </div>
+          </bds-tab-panel>
+        </bds-tabs>
+      </div>
+    </main>
+  </div>
+</div>

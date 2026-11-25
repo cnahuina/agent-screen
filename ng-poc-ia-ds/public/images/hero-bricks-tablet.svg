@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 438" width="260" height="438" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Muro de ladrillos con los colores de Bricks">
+  <rect width="260" height="438" fill="#F4F5F7"/>
+  <rect x="-72" y="16" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="72" y="16" width="128" height="56" rx="8" fill="#E19494"/>
+  <rect x="216" y="16" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="0" y="88" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="144" y="88" width="128" height="56" rx="8" fill="#BD1717"/>
+  <rect x="288" y="88" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="-72" y="160" width="128" height="56" rx="8" fill="#9AAEE2"/>
+  <rect x="72" y="160" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="216" y="160" width="128" height="56" rx="8" fill="#F8E8E8"/>
+  <rect x="0" y="232" width="128" height="56" rx="8" fill="#234FBF"/>
+  <rect x="144" y="232" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="288" y="232" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="-72" y="304" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="72" y="304" width="128" height="56" rx="8" fill="#E19494"/>
+  <rect x="216" y="304" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="0" y="376" width="128" height="56" rx="8" fill="#FFFFFF"/>
+  <rect x="144" y="376" width="128" height="56" rx="8" fill="#BD1717"/>
+  <rect x="288" y="376" width="128" height="56" rx="8" fill="#FFFFFF"/>
+</svg>

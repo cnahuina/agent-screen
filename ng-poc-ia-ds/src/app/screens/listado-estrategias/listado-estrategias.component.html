@@ -1,0 +1,251 @@
+<!-- Frame 12004:2667: Desktop - 182 -->
+<div class="marco">
+  <!-- Header 12004:2668 (bds-header) -->
+  <bds-header class="marco__header" [url]="logo" width="142" height="32" (pressMenu)="alternarSidenav()">
+    <div class="marco__acciones">
+      @if (!esEscritorio()) {
+        <bds-icon-button iconText="menu" aria-label="Abrir menú" background="ghost" size="medium" (click)="alternarSidenav()"></bds-icon-button>
+      }
+      <span class="marco__notificaciones">
+        <bds-icon-button
+          iconText="notifications"
+          aria-label="Notificaciones"
+          background="ghost"
+          size="medium"
+          (click)="abrirNotificaciones()"
+        ></bds-icon-button>
+        <bds-badge class="marco__badge" type="notification" [active]="true"></bds-badge>
+      </span>
+      <span class="marco__separador" aria-hidden="true"></span>
+      <span class="marco__perfil">
+        @if (!esMovil()) {
+          <bds-typography class="marco__usuario" variant="label_sm_medium_tight">{{ usuario }}</bds-typography>
+        }
+        <span class="marco__avatar" role="img" [attr.aria-label]="'Perfil de ' + usuario">
+          <bds-glyphs type="material" materialStyle="filled" name="person" size="md"></bds-glyphs>
+        </span>
+      </span>
+    </div>
+  </bds-header>
+
+  <div class="marco__cuerpo">
+    <!-- Sidenav 12004:2678 (bds-sidenav) -->
+    <bds-sidenav
+      #sidenav
+      variant="dashboard"
+      [defaultCollapsed]="sidenavContraido()"
+      [top]="64"
+      [navigationList]="navegacion"
+      (clickButtonFooter)="alternarSidenav()"
+    ></bds-sidenav>
+
+    <!-- Contenido principal -->
+    <main class="contenido">
+      <header class="encabezado-pantalla">
+        <h1 class="encabezado-pantalla__titulo">
+          <bds-typography variant="title_desktop_sm">Administrador</bds-typography>
+        </h1>
+      </header>
+
+      <!-- Tabs 12004:2681 (bds-tabs) -->
+      <section class="seccion-tabs" aria-label="Secciones de administración">
+        <bds-tabs direction="horizontal" [selectedIndex]="indicePestanaActiva()">
+          <bds-tab-list>
+            @for (pestana of pestanas; track $index) {
+              <bds-tab [label]="pestana" (click)="seleccionarPestana($index)"></bds-tab>
+            }
+          </bds-tab-list>
+        </bds-tabs>
+      </section>
+
+      <!-- Chips 12004:2694 -->
+      <div class="seccion-chips" role="group" aria-label="Filtros por categoría">
+        @for (chip of chips; track chip) {
+          <button
+            type="button"
+            class="chip-boton"
+            [class.chip-boton--activo]="chipActivo() === chip"
+            (click)="seleccionarChip(chip)"
+          >
+            {{ chip }}
+          </button>
+        }
+      </div>
+
+      <!-- Barra de búsqueda y Limpiar filtros 12004:2700 -->
+      <div class="barra-busqueda">
+        <div class="barra-busqueda__input">
+          <bds-input-text
+            label="Buscador"
+            placeholder="Ingresar CeCo"
+            iconRight="search"
+            size="lg"
+            [value]="busquedaCeCo()"
+            (changeValue)="onBusquedaChange($event)"
+          ></bds-input-text>
+        </div>
+        <div class="barra-busqueda__boton">
+          <bds-button
+            variant="secondary"
+            text="Limpiar filtros"
+            size="medium"
+            (click)="limpiarFiltros()"
+          ></bds-button>
+        </div>
+      </div>
+
+      <!-- Botones de acción 12004:2703 -->
+      <div class="barra-acciones" role="toolbar" aria-label="Acciones de estrategias">
+        <bds-button
+          class="boton-accion boton-accion--rojo"
+          variant="secondary"
+          text="Nuevo"
+          size="medium"
+          (click)="nuevo()"
+        ></bds-button>
+        <bds-button
+          class="boton-accion boton-accion--gris"
+          variant="secondary"
+          text="Eliminar"
+          size="medium"
+          (click)="eliminar()"
+        ></bds-button>
+        <bds-button
+          class="boton-accion boton-accion--rojo"
+          variant="secondary"
+          text="Exportar"
+          size="medium"
+          (click)="exportar()"
+        ></bds-button>
+        <bds-button
+          class="boton-accion boton-accion--rojo"
+          variant="secondary"
+          text="Carga masiva"
+          size="medium"
+          (click)="cargaMasiva()"
+        ></bds-button>
+      </div>
+
+      <!-- Tarjeta con Tabla de datos 12004:2708 -->
+      <section class="tarjeta-tabla" aria-labelledby="titulo-tabla">
+        <header class="tarjeta-tabla__header">
+          <h2 id="titulo-tabla" class="tarjeta-tabla__titulo">
+            <bds-typography variant="subtitle_md">Listado de estrategias</bds-typography>
+          </h2>
+        </header>
+
+        <!-- Tabla 12004:2711 -->
+        <div class="contenedor-tabla">
+          <bds-table>
+            <bds-table-header>
+              <bds-tr class="header-row">
+                <bds-td class="col-checkbox">
+                  <bds-checkbox
+                    [checked]="todosSeleccionados()"
+                    (changeChecked)="alternarTodos($event)"
+                    aria-label="Seleccionar todas las filas"
+                  ></bds-checkbox>
+                </bds-td>
+                <bds-td class="col-sortable col-ceco" (click)="ordenar('ceco')">
+                  <span>CeCo</span>
+                  <bds-glyphs type="material" materialStyle="outlined" name="unfold_more" size="sm"></bds-glyphs>
+                </bds-td>
+                <bds-td class="col-sortable col-descripcion" (click)="ordenar('descripcion')">
+                  <span>Descripción</span>
+                  <bds-glyphs type="material" materialStyle="outlined" name="unfold_more" size="sm"></bds-glyphs>
+                </bds-td>
+                <bds-td class="col-sortable col-sociedad" (click)="ordenar('sociedad')">
+                  <span>Sociedad</span>
+                  <bds-glyphs type="material" materialStyle="outlined" name="unfold_more" size="sm"></bds-glyphs>
+                </bds-td>
+                <bds-td class="col-sortable col-contacto" (click)="ordenar('coordinador')">
+                  <span>Coordinador</span>
+                  <bds-glyphs type="material" materialStyle="outlined" name="unfold_more" size="sm"></bds-glyphs>
+                </bds-td>
+                <bds-td class="col-sortable col-contacto" (click)="ordenar('liberador1')">
+                  <span>Liberador 1</span>
+                  <bds-glyphs type="material" materialStyle="outlined" name="unfold_more" size="sm"></bds-glyphs>
+                </bds-td>
+                <bds-td class="col-sortable col-contacto" (click)="ordenar('liberador2')">
+                  <span>Liberador 2</span>
+                  <bds-glyphs type="material" materialStyle="outlined" name="unfold_more" size="sm"></bds-glyphs>
+                </bds-td>
+              </bds-tr>
+            </bds-table-header>
+            <bds-table-body>
+              @for (item of estrategias(); track item.id) {
+                <bds-tr>
+                  <bds-td class="col-checkbox">
+                    <bds-checkbox
+                      [checked]="item.seleccionado"
+                      (changeChecked)="alternarFila(item.id, $event)"
+                      [attr.aria-label]="'Seleccionar fila ' + item.ceco"
+                    ></bds-checkbox>
+                  </bds-td>
+                  <bds-td class="col-ceco">
+                    <a class="enlace-ceco" href="javascript:void(0)" (click)="verDetalle(item)">
+                      {{ item.ceco }}
+                    </a>
+                  </bds-td>
+                  <bds-td class="col-descripcion">
+                    <span class="texto-celda">{{ item.descripcion }}</span>
+                  </bds-td>
+                  <bds-td class="col-sociedad">
+                    <span class="texto-celda">{{ item.sociedad }}</span>
+                  </bds-td>
+                  <bds-td class="col-contacto">
+                    <div class="persona-contacto">
+                      <span class="persona-contacto__nombre">{{ item.coordinador.nombre }}</span>
+                      <span class="persona-contacto__correo">{{ item.coordinador.correo }}</span>
+                    </div>
+                  </bds-td>
+                  <bds-td class="col-contacto">
+                    <div class="persona-contacto">
+                      <span class="persona-contacto__nombre">{{ item.liberador1.nombre }}</span>
+                      <span class="persona-contacto__correo">{{ item.liberador1.correo }}</span>
+                    </div>
+                  </bds-td>
+                  <bds-td class="col-contacto">
+                    <div class="persona-contacto">
+                      <span class="persona-contacto__nombre">{{ item.liberador2.nombre }}</span>
+                      <span class="persona-contacto__correo">{{ item.liberador2.correo }}</span>
+                    </div>
+                  </bds-td>
+                </bds-tr>
+              }
+            </bds-table-body>
+          </bds-table>
+        </div>
+      </section>
+
+      <!-- Pie de tabla / Paginación 12004:2817 -->
+      <footer class="pie-tabla">
+        <div class="pie-tabla__mostrar">
+          <bds-typography class="pie-tabla__texto-mostrar" variant="label_sm_medium_tight">Mostrar</bds-typography>
+          <div class="pie-tabla__select">
+            <bds-input-select
+              size="sm"
+              [optionsList]="opcionesMostrar"
+              [value]="mostrarCantidad()"
+              (changeValue)="onMostrarCantidadChange($event)"
+            ></bds-input-select>
+          </div>
+          <bds-typography class="pie-tabla__conteo" variant="label_sm_medium_tight">Mostrando de 1 a 10 de 400</bds-typography>
+        </div>
+
+        <div class="pie-tabla__paginacion">
+          <bds-pagination-basic
+            type="numeric"
+            [total]="totalPaginas"
+            [currentPageIn]="paginaActual()"
+            prev="Anterior"
+            next="Siguiente"
+            (handleCurrent)="cambiarPagina($event)"
+            (handlePrev)="paginaAnterior()"
+            (handleNext)="paginaSiguiente()"
+          ></bds-pagination-basic>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'tokens' as *;
+
+body {
+  margin: 0;
+  font-family: $font-family-primary, sans-serif;
+  color: $color-neutral-darkest;
+  background-color: $color-neutral-lightest;
+}

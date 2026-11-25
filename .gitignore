@@ -1,0 +1,5 @@
+ng-poc-ia-ds/.npmrc
+ng-poc-ia-ds/node_modules/
+ng-poc-ia-ds/dist/
+ng-poc-ia-ds/.angular/
+ng-poc-ia-ds/docs/consumo/registro.jsonl

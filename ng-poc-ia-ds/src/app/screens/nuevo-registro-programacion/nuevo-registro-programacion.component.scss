@@ -1,0 +1,236 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+// ---- Marco: header de dashboard + sidenav (frame 3508:11271) ----
+
+.marco {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-small;
+  min-block-size: 100dvh;
+  background-color: $color-neutral-light;
+}
+
+// bds-header trae 16 px de padding; el diseño pide 12/40. Solo se ajusta el lateral (12 no tiene token).
+.marco__header {
+  flex-shrink: 0;
+
+  @media (min-width: $breakpoint-md) {
+    padding-inline: $spacing-inline-xlarge;
+  }
+}
+
+.marco__acciones {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-medium;
+}
+
+.marco__notificaciones {
+  position: relative;
+  display: inline-flex;
+}
+
+.marco__badge {
+  position: absolute;
+  display: flex; // sin esto el punto se apoya en la línea base y baja hasta media campana
+  inset-block-start: $spacing-inset-nano + $border-width-thin;
+  inset-inline-end: $spacing-inset-nano + $border-width-thin;
+  pointer-events: none;
+}
+
+.marco__perfil {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-nano;
+}
+
+.marco__usuario {
+  display: block;
+  padding: $border-width-thin;
+  line-height: 0;
+  white-space: nowrap;
+  --bds-label-color: #{$color-neutral-dark};
+}
+
+.marco__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: $icon-lg;
+  block-size: $icon-lg;
+  border-radius: $border-radius-circular;
+  background-color: $color-neutral-light;
+  --bds-glyphs-color: #{$color-neutral-dark};
+}
+
+.marco__separador {
+  block-size: $spacing-stack-large;
+  border-inline-start: $border-width-hairline solid $color-neutral-medium;
+}
+
+// El cuerpo del dashboard lleva 40 px laterales (no es el margen de página de Bricks).
+.marco__cuerpo {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: $spacing-inline-small;
+  padding-inline: $spacing-inline-xlarge;
+
+  @media (max-width: $breakpoint-md) {
+    padding-inline: 0;
+    gap: 0;
+  }
+}
+
+// ---- Contenido ----
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start; // el botón conserva su ancho natural
+  gap: $spacing-stack-large;
+  min-inline-size: 0;
+  padding: $spacing-stack-2xlarge $spacing-inline-3xlarge;
+  background-color: $color-neutral-lightest;
+
+  > * {
+    align-self: stretch;
+  }
+
+  > .contenido__accion {
+    align-self: flex-start;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-stack-medium $spacing-inline-small;
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-nano;
+}
+
+.intro__titulo,
+.intro__parrafo {
+  margin: 0;
+  line-height: 0;
+}
+
+.intro__texto-titulo {
+  --bds-title-color: #{$color-neutral-darkest};
+}
+
+.intro__texto {
+  --bds-body-color: #{$color-neutral-dark};
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-medium;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-medium;
+  padding: $spacing-inset-medium;
+  border-radius: $border-radius-medium;
+  background-color: $color-neutral-lightest;
+}
+
+.seccion__titulo {
+  margin: 0;
+  line-height: 0;
+}
+
+.seccion__texto {
+  --bds-subtitle-color: #{$color-neutral-darkest};
+}
+
+.seccion__fila {
+  display: grid;
+  gap: $spacing-inline-medium;
+  align-items: end;
+
+  > * {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+}
+
+// Proporciones tomadas de los anchos de Figma (266/436 y 387/bloque del switch); no hay tokens de ancho.
+.seccion__fila--fecha-producto {
+  grid-template-columns: minmax(0, 266fr) minmax(0, 436fr) minmax(0, 160fr);
+}
+
+.seccion__fila--volumen-repetir {
+  grid-template-columns: minmax(0, 387fr) minmax(0, 148fr) minmax(0, 327fr);
+}
+
+.repetir {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-nano;
+}
+
+.repetir__etiqueta {
+  --bds-label-color: #{$color-neutral-dark};
+}
+
+.observaciones {
+  display: flex;
+  align-items: stretch;
+  gap: $spacing-inline-medium;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+  }
+}
+
+.observaciones__contacto {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: $spacing-stack-medium;
+  min-inline-size: 0;
+
+  > * {
+    display: block;
+    inline-size: 100%;
+  }
+}
+
+.observaciones__texto {
+  display: block;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.formulario__aviso {
+  display: block;
+  inline-size: 100%;
+}
+
+@media (max-width: $breakpoint-md) {
+  .seccion__fila--fecha-producto,
+  .seccion__fila--volumen-repetir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marco__acciones {
+    gap: $spacing-inline-small;
+  }
+
+  .marco__separador {
+    display: none;
+  }
+}

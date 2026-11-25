@@ -1,0 +1,47 @@
+@use 'tokens' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.shell__content {
+  flex: 1;
+}
+
+// bds-header solo cambia sus opciones por el icono de menú a ≤ 360 px; con tres opciones no caben
+// por debajo de 768 px, así que el cambio se adelanta a móvil. bds-header no usa shadow DOM.
+@media (max-width: #{$breakpoint-md - 1px}) {
+  :host ::ng-deep bds-header > div.menu {
+    display: none;
+  }
+
+  :host ::ng-deep bds-header > i.menu-icon {
+    display: block;
+  }
+}
+
+.shell__mobile-nav {
+  display: none;
+
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-inset-nano $spacing-inset-medium $spacing-inset-small;
+    border-bottom: $border-width-hairline solid $color-neutral-light;
+  }
+}
+
+.shell__mobile-link {
+  padding: $spacing-inset-nano 0;
+  font-size: $font-size-large;
+  font-weight: $font-weight-medium;
+  color: $color-neutral-dark;
+  text-decoration: none;
+
+  &--active {
+    font-weight: $font-weight-semibold;
+    color: $color-interactive2-medium;
+  }
+}

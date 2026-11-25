@@ -1,0 +1,202 @@
+<div class="flujo" tabindex="-1" (keydown)="onKeydown($event)">
+  <header class="flujo__cabecera">
+    <div>
+      <p class="eyebrow">Recorrido genérico · aplica a cualquier pantalla</p>
+      <h2 id="flujo-titulo" class="flujo__titulo">Cómo trabaja la fábrica, paso a paso</h2>
+    </div>
+    <div class="flujo__controles">
+      <bds-toggle-button-group
+        size="small"
+        [items]="speedItems"
+        [value]="speed()"
+        [showArrowsOnMobile]="false"
+        (bdsChange)="setSpeed($any($event).detail)"
+      ></bds-toggle-button-group>
+      <bds-button
+        class="flujo__play"
+        size="small"
+        [variant]="playing() ? 'secondary' : 'primary'"
+        [text]="playing() ? 'Pausar' : 'Reproducir'"
+        (click)="togglePlay()"
+      ></bds-button>
+    </div>
+  </header>
+
+  <!-- Línea de tiempo: una marca por escena, agrupadas por fase. -->
+  <ol class="linea" aria-label="Escenas del recorrido">
+    @for (s of scenes; track s.id; let i = $index) {
+      <li>
+        <button
+          type="button"
+          class="linea__marca"
+          [class]="phaseClass(s)"
+          [class.linea__marca--actual]="i === index()"
+          [class.linea__marca--vista]="i < index()"
+          [attr.aria-current]="i === index() ? 'step' : null"
+          [attr.aria-label]="'Escena ' + (i + 1) + ': ' + s.title"
+          [title]="s.title"
+          (click)="goTo(i)"
+        >
+          <span class="linea__fase">{{ s.phase }}</span>
+          <span class="linea__barra">
+            @if (i === index()) {
+              <span class="linea__relleno" [style.width.%]="progress()"></span>
+            }
+          </span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  <div class="escenario" [class.escenario--pausado]="!playing()">
+    <!-- Diagrama (tablet y escritorio) -->
+    <svg class="diagrama" viewBox="0 0 960 390" role="img" [attr.aria-label]="'Diagrama: ' + scene().title">
+      @for (l of links; track $index) {
+        <line
+          class="enlace"
+          [class.enlace--activo]="isLinkActive(l.ids)"
+          [attr.x1]="l.a.x"
+          [attr.y1]="l.a.y"
+          [attr.x2]="l.b.x"
+          [attr.y2]="l.b.y"
+        />
+      }
+
+      @for (p of packet(); track p.key) {
+        <line class="trazo" [attr.x1]="p.from.x" [attr.y1]="p.from.y" [attr.x2]="p.to.x" [attr.y2]="p.to.y" />
+      }
+
+      @for (a of actors; track a.id) {
+        <g
+          class="actor"
+          [class]="'actor--' + a.tone"
+          [class.actor--activo]="isActive(a.id)"
+          [class.actor--emisor]="isSender(a.id)"
+          [class.actor--receptor]="isReceiver(a.id)"
+          [attr.transform]="'translate(' + a.x + ' ' + a.y + ')'"
+        >
+          <rect class="actor__caja" x="-78" y="-36" width="156" height="72" rx="14" />
+          <text class="actor__nombre" y="-10" text-anchor="middle">{{ a.name }}</text>
+          <text class="actor__tipo" y="6" text-anchor="middle">{{ a.kind }}</text>
+          @if (a.agent) {
+            <text class="actor__agente" y="24" text-anchor="middle">{{ a.agent }}</text>
+          }
+        </g>
+      }
+
+      @for (p of packet(); track p.key) {
+        <g
+          class="paquete"
+          [style.--x0]="p.from.x + 'px'"
+          [style.--y0]="p.from.y + 'px'"
+          [style.--x1]="p.to.x + 'px'"
+          [style.--y1]="p.to.y + 'px'"
+          [style.--viaje]="travelMs() + 'ms'"
+        >
+          <circle class="paquete__punto" r="10" />
+          <text class="paquete__texto" y="-18" text-anchor="middle">{{ p.move.label }}</text>
+        </g>
+      }
+    </svg>
+
+    <!-- Actores (móvil): el diagrama no se lee a ese ancho. -->
+    <ul class="actores" aria-hidden="true">
+      @for (a of actors; track a.id) {
+        <li
+          class="actores__item"
+          [class.actor--activo]="isActive(a.id)"
+          [class.actor--emisor]="isSender(a.id)"
+          [class.actor--receptor]="isReceiver(a.id)"
+        >
+          <strong>{{ a.name }}</strong>
+          <span>{{ a.kind }}</span>
+          @if (a.agent) {
+            <code class="actores__agente">{{ a.agent }}</code>
+          }
+        </li>
+      }
+    </ul>
+
+    <p class="ahora" aria-live="polite">
+      @if (currentMove(); as m) {
+        <span class="ahora__ruta">{{ actor(m.from).name }} → {{ actor(m.to).name }}</span>
+        <span>{{ m.label }}</span>
+        @if (invoked(); as inv) {
+          <span class="ahora__agente">Agente en acción: <code>{{ inv }}</code></span>
+        }
+      } @else if (scene().decision) {
+        <span class="ahora__ruta">Decisión</span>
+        <span>{{ scene().decision!.owner }}</span>
+      } @else {
+        <span class="ahora__ruta">Listo</span>
+        <span>Todos los mensajes de la escena llegaron.</span>
+      }
+    </p>
+  </div>
+
+  <div class="relato">
+    <div class="relato__texto" aria-live="polite">
+      <p class="relato__meta">
+        <span class="fase-etiqueta" [class]="phaseClass(scene())">{{ scene().phase }}</span>
+        Escena {{ index() + 1 }} de {{ scenes.length }}
+      </p>
+      <h3 class="relato__titulo">{{ scene().title }}</h3>
+      <p>{{ scene().what }}</p>
+      <p class="relato__porque"><strong>Por qué importa:</strong> {{ scene().why }}</p>
+      <ul class="cifras-mini">
+        @for (m of scene().metrics; track $index) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="relato__lateral">
+      @if (scene().decision; as d) {
+        <div class="decision">
+          <span class="decision__rombo" aria-hidden="true"></span>
+          <div class="decision__cuerpo">
+            <p class="decision__pregunta">{{ d.question }}</p>
+            <p class="decision__quien">{{ d.owner }}</p>
+            <ul class="decision__salidas">
+              @for (o of d.options; track $index) {
+                <li class="salida" [class.salida--tomada]="isTaken(o)">
+                  <span class="salida__marca" aria-hidden="true">{{ isTaken(o) ? '✓' : '' }}</span>
+                  <span>
+                    <strong>{{ o.label }}</strong>
+                    <span class="salida__detalle">{{ o.detail }}</span>
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+
+      @if (scene().moves.length > 0) {
+        <div>
+          <p class="ejecucion__titulo">Ejecución</p>
+          <ol class="ejecucion">
+            @for (m of scene().moves; track $index; let i = $index) {
+              <li class="paso" [class]="'paso--' + moveState(i)">
+                <span class="paso__ruta">{{ actor(m.from).name }} → {{ actor(m.to).name }}</span>
+                <span>{{ m.label }}</span>
+              </li>
+            }
+          </ol>
+        </div>
+      }
+    </div>
+  </div>
+
+  <footer class="flujo__nav">
+    <bds-button variant="secondary" size="small" text="Anterior" [disabled]="index() === 0" (click)="previous()"></bds-button>
+    <bds-button class="flujo__reiniciar" variant="tertiary" size="small" text="Reiniciar" (click)="restart()"></bds-button>
+    <bds-button
+      variant="secondary"
+      size="small"
+      text="Siguiente"
+      [disabled]="index() === scenes.length - 1"
+      (click)="next()"
+    ></bds-button>
+  </footer>
+</div>

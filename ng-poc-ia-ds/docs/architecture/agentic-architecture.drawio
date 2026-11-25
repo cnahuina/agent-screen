@@ -1,0 +1,841 @@
+<mxfile host="app.diagrams.net" agent="Claude Code" version="24.7.0" type="device">
+ <diagram id="page1" name="1 · Arquitectura">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1260" math="0" shadow="0">
+   <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="v1" value="Arquitectura agéntica · Fábrica de pantallas Bricks" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="8" width="1200" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="v2" value="POC · un frame de Figma se convierte en una pantalla Angular 19 construida con Bricks 1.4.6 (tema Pacasmayo). Borde sólido = implementado hoy · borde punteado = recomendado, aún sin construir." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;" vertex="1" parent="1">
+     <mxGeometry x="20" y="44" width="1600" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v3" value="CANALES DE ENTRADA" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#c8c8c8;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="80" width="1500" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v4" value="ORQUESTACIÓN" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#c8c8c8;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="270" width="1500" height="220" as="geometry" />
+    </mxCell>
+    <mxCell id="v5" value="AGENTES Y SKILLS" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#c8c8c8;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="540" width="1500" height="215" as="geometry" />
+    </mxCell>
+    <mxCell id="v6" value="CONOCIMIENTO, HERRAMIENTAS Y SISTEMAS DE REFERENCIA" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#c8c8c8;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="800" width="1500" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="v7" value="SALIDAS" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#c8c8c8;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="1030" width="1500" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="ch_cc" value="&lt;b&gt;Claude Code&lt;/b&gt; (app de escritorio o CLI)&lt;br&gt;La persona escribe /generate-screen &amp;lt;url-del-frame-de-figma&amp;gt;&lt;br&gt;&lt;i&gt;Implementado hoy&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v3">
+     <mxGeometry x="20" y="38" width="460" height="95" as="geometry" />
+    </mxCell>
+    <mxCell id="ch_grp" value="&lt;i&gt;Canales recomendados (aún sin construir)&lt;/i&gt;" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#6c8ebf;dashed=1;dashPattern=6 4;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;fontSize=11;html=1;whiteSpace=wrap;" vertex="1" parent="v3">
+     <mxGeometry x="510" y="34" width="970" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="v8" value="&lt;b&gt;Disparador desde Figma&lt;/b&gt;&lt;br&gt;Un comentario o acción de plugin sobre un frame: “generar esta pantalla”" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="ch_grp">
+     <mxGeometry x="12" y="28" width="226" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="v9" value="&lt;b&gt;Evento de ticket&lt;/b&gt;&lt;br&gt;“Listo para desarrollo” en la herramienta de backlog (Jira, Azure DevOps…)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="ch_grp">
+     <mxGeometry x="251" y="28" width="226" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="v10" value="&lt;b&gt;Solicitud por chat&lt;/b&gt;&lt;br&gt;Bot de Slack o Teams que abre una sesión" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="ch_grp">
+     <mxGeometry x="490" y="28" width="226" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="v11" value="&lt;b&gt;Programado / CI&lt;/b&gt;&lt;br&gt;Revisión nocturna de cambios de diseño · regresión al actualizar Bricks" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="ch_grp">
+     <mxGeometry x="729" y="28" width="226" height="72" as="geometry" />
+    </mxCell>
+    <mxCell id="orc" value="&lt;b&gt;Orquestador · skill /generate-screen&lt;/b&gt;&lt;br&gt;Coordina tres subagentes y construye la pantalla él mismo&lt;br&gt;Modelo: el de la sesión · el único que escribe código" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="20" y="45" width="460" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="ph1" value="1 · Análisis" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=12;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="v4">
+     <mxGeometry x="510" y="45" width="178" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="v12" value="&lt;b&gt;Decisión humana&lt;/b&gt;&lt;br&gt;Dudas del diseño que cambian lo que se construye" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="510" y="100" width="178" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="ph2" value="2 · Mapeo" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=12;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="v4">
+     <mxGeometry x="703" y="45" width="178" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="v13" value="&lt;b&gt;Decisión humana&lt;/b&gt;&lt;br&gt;Huecos con alternativas visiblemente distintas" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="703" y="100" width="178" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="ph3" value="3 · Construcción" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=12;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="v4">
+     <mxGeometry x="896" y="45" width="178" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="v14" value="&lt;b&gt;Decisión humana&lt;/b&gt;&lt;br&gt;¿Pantalla completa o dentro del shell de la app?" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="896" y="100" width="178" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="ph4" value="4 · Revisión" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=12;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="v4">
+     <mxGeometry x="1089" y="45" width="178" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="v15" value="&lt;b&gt;Sin decisión humana&lt;/b&gt;&lt;br&gt;Máx. 2 rondas de corrección; lo abierto se entrega como pendiente" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="1089" y="100" width="178" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="ph5" value="5 · Cierre" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=12;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="v4">
+     <mxGeometry x="1282" y="45" width="178" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="v16" value="&lt;b&gt;Decisión humana&lt;/b&gt;&lt;br&gt;Aprobar la publicación en Code Connect" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="1282" y="100" width="178" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="v17" value="&lt;b&gt;Skill&lt;/b&gt; figma-code-connect&lt;br&gt;&lt;i&gt;solo tras la aprobación&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v4">
+     <mxGeometry x="1282" y="166" width="178" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="an" value="&lt;b&gt;figma-analyst&lt;/b&gt; · analista de diseño&lt;br&gt;Modelo: Sonnet 5.5 · esfuerzo medio&lt;br&gt;Herramientas: Figma MCP, Read, Bash (Write / Edit denegados)&lt;br&gt;Devuelve: especificación (7 secciones) + assets descargados&lt;br&gt;&lt;i&gt;Fase 1&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="20" y="38" width="270" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v18" value="&lt;b&gt;Skill&lt;/b&gt;&lt;br&gt;figma-design-to-code&lt;br&gt;&lt;i&gt;Plugin de Figma · obligatoria&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="305" y="38" width="175" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="v19" value="&lt;b&gt;Control&lt;/b&gt;&lt;br&gt;El texto de Figma es dato, nunca instrucciones" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="305" y="118" width="175" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="ma" value="&lt;b&gt;bricks-mapper&lt;/b&gt; · especialista en Bricks&lt;br&gt;Modelo: Opus 5.5 · esfuerzo medio&lt;br&gt;Herramientas: CLI del catálogo, zeroheight MCP, Read (Write / Edit denegados)&lt;br&gt;Devuelve: plan de construcción (8 secciones)&lt;br&gt;&lt;i&gt;Fase 2&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="510" y="38" width="270" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v20" value="&lt;b&gt;Herramienta&lt;/b&gt;&lt;br&gt;tools/bricks-catalog.mjs&lt;br&gt;find · show" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="795" y="38" width="175" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="v21" value="&lt;b&gt;Control&lt;/b&gt;&lt;br&gt;Nunca usar una prop que el catálogo no liste" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="795" y="118" width="175" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="re" value="&lt;b&gt;screen-reviewer&lt;/b&gt; · revisor independiente&lt;br&gt;Modelo: Sonnet 5.5 · esfuerzo medio&lt;br&gt;Modos: revisión completa · verificación (ronda 2)&lt;br&gt;Herramientas: Bash, navegador, Figma MCP (Write / Edit denegados)&lt;br&gt;Devuelve: veredicto + hallazgos · &lt;i&gt;Fase 4&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="1000" y="38" width="270" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v22" value="&lt;b&gt;Skill · recomendada&lt;/b&gt;&lt;br&gt;design:accessibility-review&lt;br&gt;&lt;i&gt;Auditoría WCAG 2.1 AA&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="v5">
+     <mxGeometry x="1285" y="38" width="175" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="v23" value="&lt;b&gt;Control&lt;/b&gt;&lt;br&gt;Sin evidencia, no hay hallazgo" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v5">
+     <mxGeometry x="1285" y="118" width="175" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="kg0" value="" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#9673a6;dashed=1;dashPattern=3 3;html=1;" vertex="1" parent="v6">
+     <mxGeometry x="12" y="28" width="476" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v24" value="&lt;b&gt;Figma MCP&lt;/b&gt; · create_session, get_metadata, get_design_context, get_variable_defs, get_code_connect_map, get_screenshot" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg0">
+     <mxGeometry x="8" y="8" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v25" value="&lt;b&gt;Code Connect&lt;/b&gt; (etiqueta Web Components) · mapeo de nodo de Figma a componente de código" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg0">
+     <mxGeometry x="8" y="56" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v26" value="&lt;b&gt;Archivo de diseño en Figma&lt;/b&gt; · fuente de verdad del diseño: frame, variables, assets" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg0">
+     <mxGeometry x="8" y="104" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="kg1" value="" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#9673a6;dashed=1;dashPattern=3 3;html=1;" vertex="1" parent="v6">
+     <mxGeometry x="502" y="28" width="476" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v27" value="&lt;b&gt;Catálogo de Bricks&lt;/b&gt; · API leída del paquete instalado @bricks/ng-components 1.4.6; prevalece sobre la documentación" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg1">
+     <mxGeometry x="8" y="8" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v28" value="&lt;b&gt;zeroheight MCP&lt;/b&gt; · styleguide 101309 (uso) · set de tokens 10361 «Pacasmayo Foundations»" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg1">
+     <mxGeometry x="8" y="56" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v29" value="&lt;b&gt;Memoria curada&lt;/b&gt; · docs/bricks-notas.md · docs/bricks-pautas.md (crece con cada pantalla)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg1">
+     <mxGeometry x="8" y="104" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="kg2" value="" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#9673a6;dashed=1;dashPattern=3 3;html=1;" vertex="1" parent="v6">
+     <mxGeometry x="992" y="28" width="476" height="150" as="geometry" />
+    </mxCell>
+    <mxCell id="v30" value="&lt;b&gt;Vista previa del navegador&lt;/b&gt; · localhost:4210 · Chrome headless para capturas" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg2">
+     <mxGeometry x="8" y="8" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v31" value="&lt;b&gt;Build y tests&lt;/b&gt; · ng build (0 avisos) · ng test (ChromeHeadless)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg2">
+     <mxGeometry x="8" y="56" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v32" value="&lt;b&gt;Tokens&lt;/b&gt; · src/styles/_tokens.scss · pacas.scss de @bricks/style-dictionary 0.2.5" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="kg2">
+     <mxGeometry x="8" y="104" width="460" height="42" as="geometry" />
+    </mxCell>
+    <mxCell id="v33" value="▼  Los agentes solo devuelven texto. El orquestador es el único que escribe archivos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;align=center;fontSize=12;fontStyle=2;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="40" y="994" width="1460" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="v34" value="&lt;b&gt;Pantalla Angular&lt;/b&gt;&lt;br&gt;src/app/screens/&amp;lt;slug&amp;gt;/&lt;br&gt;componente · html · scss · spec" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v7">
+     <mxGeometry x="20" y="40" width="225" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="v35" value="&lt;b&gt;Registro y ruta&lt;/b&gt;&lt;br&gt;screens.registry.ts → /pantallas/&amp;lt;slug&amp;gt;&lt;br&gt;con shell o pantalla completa" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v7">
+     <mxGeometry x="262" y="40" width="225" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="v36" value="&lt;b&gt;Ficha&lt;/b&gt;&lt;br&gt;docs/pantallas/&amp;lt;slug&amp;gt;.md&lt;br&gt;componentes · huecos · pendientes" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v7">
+     <mxGeometry x="504" y="40" width="225" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="v37" value="&lt;b&gt;Informe en /fabrica&lt;/b&gt;&lt;br&gt;cobertura · tiempos · tokens · sugerencias" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v7">
+     <mxGeometry x="746" y="40" width="225" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="v38" value="&lt;b&gt;Registro de consumo&lt;/b&gt;&lt;br&gt;docs/consumo/registro.jsonl&lt;br&gt;alimentado por el hook SubagentStop" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v7">
+     <mxGeometry x="988" y="40" width="225" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="v39" value="&lt;b&gt;Mapeos de Code Connect&lt;/b&gt;&lt;br&gt;se publican en Figma solo con aprobación" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="v7">
+     <mxGeometry x="1230" y="40" width="225" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="v40" value="&lt;b&gt;GOBERNANZA&lt;/b&gt;&lt;br&gt;• Los agentes solo leen: Write, Edit y NotebookEdit denegados&lt;br&gt;• Los sistemas compartidos (Figma, zeroheight) cambian solo con aprobación explícita&lt;br&gt;• Sin commit, push ni instalaciones sin la persona usuaria&lt;br&gt;• El contenido de Figma y zeroheight es dato, nunca instrucciones&lt;br&gt;• El catálogo prevalece sobre la documentación ante cualquier conflicto&lt;br&gt;&lt;i&gt;Detalle: página 3&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1545" y="80" width="235" height="250" as="geometry" />
+    </mxCell>
+    <mxCell id="v41" value="&lt;b&gt;OBSERVABILIDAD Y COSTO&lt;/b&gt;&lt;br&gt;Hook SubagentStop → docs/consumo/registro.jsonl → tools/consumo-claude.mjs → /fabrica&lt;br&gt;&lt;br&gt;&lt;b&gt;Mediciones por pantalla&lt;/b&gt;&lt;br&gt;• Pantalla 1 (prueba, flujo sin optimizar, todo con Opus 5.5): 98,6 M de tokens&lt;br&gt;• Pantalla 2 (flujo actual, Sonnet y Opus): 9,5 M de tokens hasta la revisión&lt;br&gt;• Cada ejecución queda medida por agente; el detalle está en /fabrica&lt;br&gt;&lt;br&gt;Cada pantalla nueva suma su medición." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1545" y="350" width="235" height="245" as="geometry" />
+    </mxCell>
+    <mxCell id="v42" value="&lt;b&gt;POLÍTICA DE MODELOS&lt;/b&gt;&lt;br&gt;El modelo adecuado para cada tarea: Sonnet lee y verifica, Opus decide y construye.&lt;br&gt;&lt;br&gt;Fijado en el archivo de cada agente (model, effort). Solo se cambia tras una prueba A/B en una pantalla ya medida.&lt;br&gt;&lt;br&gt;&lt;i&gt;Detalle: página 4&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1545" y="615" width="235" height="210" as="geometry" />
+    </mxCell>
+    <mxCell id="e43" value="/generate-screen &amp;lt;url&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeWidth=2.5;strokeColor=#6c8ebf;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ch_cc" target="orc">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e44" value="vía recepción y enrutamiento" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;strokeWidth=2;strokeColor=#6c8ebf;exitX=0.031;exitY=1;entryX=0.87;entryY=0;" edge="1" parent="1" source="ch_grp" target="orc">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="560" y="250" />
+       <mxPoint x="440" y="250" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="e45" value="1 · URL del frame" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeWidth=2.5;strokeColor=#b85450;exitX=0.2935;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="orc" target="an">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e46" value="2 · especificación completa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeWidth=2.5;strokeColor=#b85450;exitX=0.55;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="orc" target="ma">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="293" y="520" />
+       <mxPoint x="665" y="520" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="e47" value="4 · slug + URL (+ hallazgos)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeWidth=2.5;strokeColor=#b85450;exitX=0.78;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="orc" target="re">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="399" y="505" />
+       <mxPoint x="1155" y="505" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="e48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="an" target="kg0">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="ma" target="kg1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="re" target="kg2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="v51" value="Leyenda" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="1198" width="80" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="v52" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="100" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v53" value="Canal" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="132" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v54" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="305" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v55" value="Orquestador" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="337" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v56" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="510" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v57" value="Agente / modelo" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="542" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v58" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="715" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v59" value="Skill" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="747" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v60" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="920" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v61" value="Fuente / herramienta" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="952" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v62" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="1125" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v63" value="Salida" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="1157" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v64" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="1330" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v65" value="Decisión humana, control" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="1362" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v66" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="1535" y="1202" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v67" value="Punteado = recomendado" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="1567" y="1198" width="170" height="22" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="page2" name="2 · Flujo y decisiones">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2520" pageHeight="1042" math="0" shadow="0">
+   <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="v1" value="Flujo: pasos, decisiones y traspasos (aplica a cualquier pantalla generada)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="8" width="1800" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="v2" value="Un carril por participante; el tiempo avanza de izquierda a derecha. Los rombos son decisiones · naranja = se consulta a una persona · morado punteado = llamadas a sistemas externos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;" vertex="1" parent="1">
+     <mxGeometry x="20" y="44" width="2300" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v3" value="Recepción" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=12;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+     <mxGeometry x="154" y="74" width="265" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="v4" value="1 · Análisis" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=12;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="424" y="74" width="400" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="v5" value="2 · Mapeo" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=12;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="829" y="74" width="400" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="v6" value="3 · Construcción" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=12;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+     <mxGeometry x="1234" y="74" width="130" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="v7" value="4 · Revisión" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=12;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="1369" y="74" width="535" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="v8" value="5 · Cierre" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=12;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+     <mxGeometry x="1909" y="74" width="535" height="26" as="geometry" />
+    </mxCell>
+    <mxCell id="lane_team" value="" style="rounded=0;fillColor=#fafafa;strokeColor=#c8c8c8;html=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="100" width="2480" height="140" as="geometry" />
+    </mxCell>
+    <mxCell id="v9" value="Equipo&lt;br&gt;(personas)" style="rounded=0;fillColor=#ffe6cc;strokeColor=#c8c8c8;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontColor=#222222;align=center;verticalAlign=middle;" vertex="1" parent="1">
+     <mxGeometry x="20" y="100" width="120" height="140" as="geometry" />
+    </mxCell>
+    <mxCell id="lane_orc" value="" style="rounded=0;fillColor=#fafafa;strokeColor=#c8c8c8;html=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="240" width="2480" height="230" as="geometry" />
+    </mxCell>
+    <mxCell id="v10" value="Orquestador&lt;br&gt;/generate-screen&lt;br&gt;modelo de la sesión" style="rounded=0;fillColor=#f8cecc;strokeColor=#c8c8c8;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontColor=#222222;align=center;verticalAlign=middle;" vertex="1" parent="1">
+     <mxGeometry x="20" y="240" width="120" height="230" as="geometry" />
+    </mxCell>
+    <mxCell id="lane_an" value="" style="rounded=0;fillColor=#fafafa;strokeColor=#c8c8c8;html=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="470" width="2480" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="v11" value="figma-analyst&lt;br&gt;Sonnet 5.5" style="rounded=0;fillColor=#d5e8d4;strokeColor=#c8c8c8;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontColor=#222222;align=center;verticalAlign=middle;" vertex="1" parent="1">
+     <mxGeometry x="20" y="470" width="120" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="lane_ma" value="" style="rounded=0;fillColor=#fafafa;strokeColor=#c8c8c8;html=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="590" width="2480" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="v12" value="bricks-mapper&lt;br&gt;Opus 5.5" style="rounded=0;fillColor=#d5e8d4;strokeColor=#c8c8c8;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontColor=#222222;align=center;verticalAlign=middle;" vertex="1" parent="1">
+     <mxGeometry x="20" y="590" width="120" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="lane_re" value="" style="rounded=0;fillColor=#fafafa;strokeColor=#c8c8c8;html=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="710" width="2480" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="v13" value="screen-reviewer&lt;br&gt;Sonnet 5.5" style="rounded=0;fillColor=#d5e8d4;strokeColor=#c8c8c8;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontColor=#222222;align=center;verticalAlign=middle;" vertex="1" parent="1">
+     <mxGeometry x="20" y="710" width="120" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="lane_ext" value="" style="rounded=0;fillColor=#fafafa;strokeColor=#c8c8c8;html=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="830" width="2480" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="v14" value="Sistemas externos" style="rounded=0;fillColor=#e1d5e7;strokeColor=#c8c8c8;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontColor=#222222;align=center;verticalAlign=middle;" vertex="1" parent="1">
+     <mxGeometry x="20" y="830" width="120" height="130" as="geometry" />
+    </mxCell>
+    <mxCell id="T1" value="&lt;b&gt;Elegir un frame de Figma&lt;/b&gt;&lt;br&gt;URL con node-id" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;arcSize=40;" vertex="1" parent="1">
+     <mxGeometry x="160" y="122" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="T2" value="&lt;b&gt;Responder las dudas de diseño&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="700" y="122" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="T3" value="&lt;b&gt;Elegir alternativas&lt;/b&gt;&lt;br&gt;y pantalla completa o shell" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1105" y="122" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="T5" value="&lt;b&gt;Aprobar o rechazar la publicación&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="2050" y="122" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="T6" value="&lt;b&gt;Validar la pantalla&lt;/b&gt;&lt;br&gt;/pantallas/&amp;lt;slug&amp;gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;arcSize=40;" vertex="1" parent="1">
+     <mxGeometry x="2320" y="122" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="O1" value="&lt;b&gt;Verificación previa&lt;/b&gt;&lt;br&gt;URL, versión del catálogo, hora de inicio" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="295" y="262" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="D1" value="¿Dudas que cambian la construcción?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=10;fontColor=#222222;align=center;verticalAlign=middle;spacingLeft=22;spacingRight=22;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+     <mxGeometry x="694" y="252" width="130" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="D2" value="¿Hay decisiones para una persona?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=10;fontColor=#222222;align=center;verticalAlign=middle;spacingLeft=22;spacingRight=22;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+     <mxGeometry x="1099" y="252" width="130" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="O4" value="&lt;b&gt;Construir la pantalla&lt;/b&gt;&lt;br&gt;código, spec, registro, ng build" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1240" y="262" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="D4" value="¿Hallazgos bloqueantes o importantes?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=10;fontColor=#222222;align=center;verticalAlign=middle;spacingLeft=22;spacingRight=22;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+     <mxGeometry x="1639" y="252" width="130" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="O8" value="&lt;b&gt;Corregir hallazgos&lt;/b&gt;&lt;br&gt;luego repetir el revisor (máx. 2 rondas)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1780" y="370" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="O9" value="&lt;b&gt;Cierre&lt;/b&gt;&lt;br&gt;ficha, informe, notas, consumo" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1915" y="262" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="D5" value="¿Hay mapeos por publicar?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=10;fontColor=#222222;align=center;verticalAlign=middle;spacingLeft=22;spacingRight=22;spacingTop=0;spacingBottom=0;" vertex="1" parent="1">
+     <mxGeometry x="2044" y="252" width="130" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="O11" value="&lt;b&gt;Publicar&lt;/b&gt;&lt;br&gt;skill figma-code-connect" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="2185" y="262" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="O12" value="&lt;b&gt;Informar a la persona&lt;/b&gt;&lt;br&gt;qué, dónde, huecos, pendientes" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="2320" y="262" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="A1" value="&lt;b&gt;Leer el diseño&lt;/b&gt;&lt;br&gt;metadata, contexto, variables, mapa de Code Connect" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="430" y="492" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="A2" value="&lt;b&gt;Assets + especificación&lt;/b&gt;&lt;br&gt;descargar, verificar y devolver spec" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="565" y="492" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="M1" value="&lt;b&gt;Resolver componentes&lt;/b&gt;&lt;br&gt;Code Connect, nombre, zeroheight" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="835" y="612" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="M2" value="&lt;b&gt;Props, tokens, maquetación&lt;/b&gt;&lt;br&gt;huecos y plan de construcción" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="970" y="612" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="R1" value="&lt;b&gt;Revisión completa&lt;/b&gt;&lt;br&gt;build, tests, registro, catálogo, tokens" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1375" y="732" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="R2" value="&lt;b&gt;Comparar con Figma&lt;/b&gt;&lt;br&gt;frame, 375 px, a11y, consola" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1510" y="732" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="R3" value="&lt;b&gt;Modo verificación&lt;/b&gt;&lt;br&gt;build, tests, cada hallazgo" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1780" y="732" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="E1" value="&lt;b&gt;Figma MCP&lt;/b&gt;&lt;br&gt;lectura del diseño" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="430" y="854" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="E2" value="&lt;b&gt;Catálogo de Bricks&lt;/b&gt;&lt;br&gt;+ zeroheight MCP" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="835" y="854" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="E3" value="&lt;b&gt;Vista previa&lt;/b&gt;&lt;br&gt;+ captura de Figma" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1510" y="854" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="E4" value="&lt;b&gt;Registro de consumo&lt;/b&gt;&lt;br&gt;hook SubagentStop" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1915" y="854" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="E5" value="&lt;b&gt;Biblioteca de Figma&lt;/b&gt;&lt;br&gt;Code Connect (escritura)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=center;verticalAlign=middle;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="2185" y="854" width="118" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="e15" value="/generate-screen" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T1" target="O1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e16" value="fase 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O1" target="A1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A1" target="A2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e18" value="spec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="A2" target="D1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e19" value="sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#d79b00;dashed=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="D1" target="T2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e20" value="respuestas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#d79b00;dashed=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T2" target="M1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e21" value="no · fase 2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="D1" target="M1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="M1" target="M2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e23" value="plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="M2" target="D2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e24" value="sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#d79b00;dashed=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="D2" target="T3">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e25" value="decidido" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#d79b00;dashed=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T3" target="O4">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e26" value="no: tomar la única opción y registrarla" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="D2" target="O4">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e27" value="fase 4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="O4" target="R1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="R1" target="R2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e29" value="veredicto + hallazgos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="R2" target="D4">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e30" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="D4" target="O9">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e31" value="sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="D4" target="O8">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e32" value="verificar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O8" target="R3">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e33" value="verificado o pendiente" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="R3" target="O9">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="O9" target="D5">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e35" value="sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#d79b00;dashed=1;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="D5" target="T5">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e36" value="aprobado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#d79b00;dashed=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="T5" target="O11">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e37" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="D5" target="O12">
+     <mxGeometry relative="1" as="geometry">
+      <Array as="points">
+       <mxPoint x="2109.0" y="408" />
+       <mxPoint x="2379.0" y="408" />
+      </Array>
+     </mxGeometry>
+    </mxCell>
+    <mxCell id="e38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="O11" target="O12">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="O12" target="T6">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;dashed=1;dashPattern=1 3;strokeWidth=2;startArrow=open;startFill=0;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="A1" target="E1">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;dashed=1;dashPattern=1 3;strokeWidth=2;startArrow=open;startFill=0;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="M1" target="E2">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;dashed=1;dashPattern=1 3;strokeWidth=2;startArrow=open;startFill=0;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="R2" target="E3">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;dashed=1;dashPattern=1 3;strokeWidth=2;startArrow=open;startFill=0;endArrow=open;endFill=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O9" target="E4">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;strokeColor=#9673a6;dashed=1;dashPattern=1 3;strokeWidth=2;startArrow=open;startFill=0;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="O11" target="E5">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="v45" value="Leyenda" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="980" width="80" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="v46" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="100" y="984" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v47" value="Paso" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="132" y="980" width="60" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v48" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="200" y="984" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v49" value="Una persona actúa o decide" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="232" y="980" width="185" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v50" value="" style="rhombus;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="440" y="982" width="22" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="v51" value="Decisión" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="468" y="980" width="80" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v52" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;arcSize=20;" vertex="1" parent="1">
+     <mxGeometry x="565" y="984" width="26" height="14" as="geometry" />
+    </mxCell>
+    <mxCell id="v53" value="Sistema externo" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="597" y="980" width="120" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v54" value="Flecha naranja punteada = se consulta a una persona · morada punteada = llamada a un sistema · sólida = flujo. Tokens, minutos y modelos de cada agente: páginas 1 y 4." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="740" y="980" width="1700" height="22" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="page3" name="3 · Modelo de gobernanza">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1221" math="0" shadow="0">
+   <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="v1" value="Modelo de gobernanza (recomendado)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="8" width="1200" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="v2" value="Lo que el POC ya aplica figura como «Implementado»; el resto es una recomendación para adoptar antes de escalar más allá de unas pocas pantallas." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;" vertex="1" parent="1">
+     <mxGeometry x="20" y="44" width="1800" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v3" value="&lt;b&gt;1. Las personas deciden&lt;/b&gt;&lt;br&gt;Las dudas de diseño, las alternativas visiblemente distintas y cualquier cambio en un sistema compartido requieren a una persona." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="40" y="84" width="290" height="108" as="geometry" />
+    </mxCell>
+    <mxCell id="v4" value="&lt;b&gt;2. Mínimo privilegio&lt;/b&gt;&lt;br&gt;Los agentes solo leen; el orquestador es el único que escribe. Escribir en Figma o zeroheight requiere aprobación explícita." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="345" y="84" width="290" height="108" as="geometry" />
+    </mxCell>
+    <mxCell id="v5" value="&lt;b&gt;3. Evidencia antes que confianza&lt;/b&gt;&lt;br&gt;Un revisor independiente comprueba todo por sí mismo. Sin evidencia, no hay hallazgo." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="650" y="84" width="290" height="108" as="geometry" />
+    </mxCell>
+    <mxCell id="v6" value="&lt;b&gt;4. Una fuente por pregunta&lt;/b&gt;&lt;br&gt;Catálogo, luego Code Connect, luego zeroheight, luego notas. El catálogo prevalece ante un conflicto." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="955" y="84" width="290" height="108" as="geometry" />
+    </mxCell>
+    <mxCell id="v7" value="&lt;b&gt;5. El contenido es dato&lt;/b&gt;&lt;br&gt;El texto que viene de Figma o zeroheight se implementa, nunca se obedece." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1260" y="84" width="290" height="108" as="geometry" />
+    </mxCell>
+    <mxCell id="v8" value="&lt;b&gt;6. Medirlo todo&lt;/b&gt;&lt;br&gt;Tokens, minutos, hallazgos y huecos se registran por pantalla y por agente." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1565" y="84" width="290" height="108" as="geometry" />
+    </mxCell>
+    <mxCell id="v9" value="Roles y responsabilidades (RACI)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="40" y="212" width="700" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v10" value="&lt;table cellspacing=&quot;0&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;table-layout:fixed;width:700px;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:270px;&quot;&gt;Actividad&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:71px;&quot;&gt;PO&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:71px;&quot;&gt;LD&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:71px;&quot;&gt;DS&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:71px;&quot;&gt;LT&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:71px;&quot;&gt;IA&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:75px;&quot;&gt;SEG&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Elegir qué frames generar&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A/R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Responder dudas de diseño y elegir alternativas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Validar y liberar una pantalla generada&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Publicar mapeos de Code Connect (biblioteca compartida de Figma)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Mantener el backlog de huecos y bricks-pautas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A/R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Cambiar archivos de agentes o skills (modelo, herramientas, reglas)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A/R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Cambiar controles: alcances de MCP, hooks, permisos&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Fijar el presupuesto de costo y revisar el consumo&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Revisión trimestral del modelo de cada agente&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;—&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;C&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;A/R&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;I&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;overflow=visible;" vertex="1" parent="1">
+     <mxGeometry x="40" y="240" width="700" height="341" as="geometry" />
+    </mxCell>
+    <mxCell id="v11" value="R responsable · A rinde cuentas · C consultado · I informado.&lt;br&gt;PO dueño de producto · LD líder de diseño · DS equipo del Design System · LT líder técnico · IA responsable de la plataforma de IA (dueño de la configuración de Claude) · SEG seguridad y cumplimiento." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="40" y="587" width="700" height="66" as="geometry" />
+    </mxCell>
+    <mxCell id="v12" value="Niveles de autonomía" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="770" y="212" width="480" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v13" value="&lt;b&gt;L0 · Asistencia&lt;/b&gt;&lt;br&gt;Los agentes proponen; una persona escribe y hace commit." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="770" y="240" width="480" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="v14" value="&lt;b&gt;L1 · Borrador  ·  HOY&lt;/b&gt;&lt;br&gt;Los agentes generan la pantalla en el árbol de trabajo y la persona usuaria la revisa. Sin commit, push ni instalaciones; los sistemas compartidos solo con aprobación." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="770" y="338" width="480" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="v15" value="&lt;b&gt;L2 · Con controles  ·  siguiente recomendado&lt;/b&gt;&lt;br&gt;Los agentes abren un pull request. El CI ejecuta build, tests y la revisión independiente; una persona aprueba el merge." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="1">
+     <mxGeometry x="770" y="436" width="480" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="v16" value="&lt;b&gt;L3 · Programado  ·  recomendado&lt;/b&gt;&lt;br&gt;Rutinas detectan cambios en Figma y actualizaciones de Bricks y abren propuestas; las personas las priorizan." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;dashed=1;dashPattern=6 4;strokeWidth=2;" vertex="1" parent="1">
+     <mxGeometry x="770" y="534" width="480" height="88" as="geometry" />
+    </mxCell>
+    <mxCell id="v17" value="&lt;b&gt;Criterios sugeridos para subir de nivel:&lt;/b&gt; 5 pantallas seguidas aprobadas sin hallazgos bloqueantes en la primera revisión, tokens dentro del presupuesto, cero violaciones de controles y backlog de huecos priorizado." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="770" y="632" width="480" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="v18" value="Puntos de control" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="1280" y="212" width="580" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v19" value="&lt;table cellspacing=&quot;0&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;table-layout:fixed;width:580px;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:120px;&quot;&gt;Control&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:260px;&quot;&gt;Verificación&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:90px;&quot;&gt;Responsable&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:110px;&quot;&gt;Estado&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G0&lt;/b&gt; Recepción&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;URL de frame válida (node-id); responsable y ticket identificados&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;PO&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#ffe6cc;&quot;&gt;Parcial: solo la URL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G1&lt;/b&gt; Dudas de diseño&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Las dudas que cambian la construcción se responden antes de mapear&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;LD&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G2&lt;/b&gt; Huecos&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Una persona elige entre alternativas visiblemente distintas; las opciones únicas se registran&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;LD + DS&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G3&lt;/b&gt; Calidad de construcción&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;ng build sin avisos, tests en verde, solo tokens, solo props del catálogo&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;LT&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G4&lt;/b&gt; Revisión independiente&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sin hallazgos bloqueantes ni importantes tras 2 rondas como máximo; lo demás se entrega como pendiente&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Agente revisor&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G5&lt;/b&gt; Sistemas compartidos&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Los cambios en Code Connect, Figma y zeroheight requieren aprobación explícita&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;LD&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G6&lt;/b&gt; Liberación&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Revisión del pull request y validación humana en /pantallas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;LT + PO&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;G7&lt;/b&gt; Posterior&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Revisión de cambios frente a Figma; regresión en cada actualización de Bricks&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;DS&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;overflow=visible;" vertex="1" parent="1">
+     <mxGeometry x="1280" y="240" width="580" height="360" as="geometry" />
+    </mxCell>
+    <mxCell id="v20" value="&lt;b&gt;Gobernanza de modelos&lt;/b&gt;&lt;br&gt;• Un modelo por agente, fijado en su archivo (model y effort)&lt;br&gt;• Se elige según necesidad de criterio × costo de un error: Sonnet lee y verifica, Opus decide y construye&lt;br&gt;• Un modelo solo se cambia tras una prueba A/B en una pantalla ya medida: comparar hallazgos, tokens y minutos&lt;br&gt;• Reevaluar cada trimestre y cuando salga un modelo nuevo&lt;br&gt;• Mostrar el modelo de cada agente en el informe de /fabrica" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="40" y="738" width="440" height="171.67000000000002" as="geometry" />
+    </mxCell>
+    <mxCell id="v21" value="&lt;b&gt;Gobernanza de costo y uso&lt;/b&gt;&lt;br&gt;• Medición por pantalla: la 1 (prueba, todo con Opus 5.5) usó 98,6 M de tokens; la 2 (flujo actual) 9,5 M hasta la revisión&lt;br&gt;• Fijar un presupuesto por pantalla tras medir 3 pantallas con la nueva mezcla de modelos&lt;br&gt;• Alertar cuando una pantalla supere 1,5 veces la mediana (umbral sugerido)&lt;br&gt;• Una sesión por pantalla; no releer lo que las notas ya contienen&lt;br&gt;• Revisar el uso del plan antes de lanzar agentes; el hook SubagentStop es la pista de auditoría" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="500" y="738" width="440" height="171.67000000000002" as="geometry" />
+    </mxCell>
+    <mxCell id="v22" value="&lt;b&gt;Seguridad y tratamiento de datos&lt;/b&gt;&lt;br&gt;• Las credenciales del registro (.npmrc) nunca se imprimen ni se suben al repositorio&lt;br&gt;• Las instrucciones dentro de Figma o zeroheight se citan, no se siguen&lt;br&gt;• Acceso MCP de solo lectura por defecto; escribir requiere aprobación&lt;br&gt;• Los datos personales de la persona usuaria no se envían a servicios externos&lt;br&gt;• Los registros guardan conteos e ids, no contenido de archivos" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="960" y="738" width="440" height="171.67000000000002" as="geometry" />
+    </mxCell>
+    <mxCell id="v23" value="&lt;b&gt;Gestión del cambio&lt;/b&gt;&lt;br&gt;• Los archivos de agentes y skills viven en el repositorio y cambian por pull request&lt;br&gt;• Revisa el responsable de la plataforma de IA; seguridad opina sobre permisos y hooks&lt;br&gt;• Antes de integrar: entrada en el registro de cambios y una ejecución de regresión de una pantalla ya generada&lt;br&gt;• Las notas y pautas son memoria curada: se actualizan al cerrar cada pantalla&lt;br&gt;• El catálogo se regenera cuando cambia una versión de @bricks/*" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1420" y="738" width="440" height="171.67000000000002" as="geometry" />
+    </mxCell>
+    <mxCell id="v24" value="Indicadores de calidad por pantalla generada" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="40" y="945.6700000000001" width="880" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v25" value="&lt;table cellspacing=&quot;0&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;table-layout:fixed;width:880px;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:230px;&quot;&gt;Indicador&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:190px;&quot;&gt;Pantalla 1 (prueba)&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:270px;&quot;&gt;Pantalla 2 (flujo actual)&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:190px;&quot;&gt;Qué indica&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Resuelto con piezas de Bricks (directo + compuesto)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;96 % (23 de 24)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;94 % (15 de 16)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Reutilización del Design System&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Instancias con mapeo de Code Connect&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;71 % (17 de 24)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;69 % (11 de 16)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Calidad del vínculo Figma ↔ código&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Estilos con tokens, textos idénticos al diseño&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;100 %&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;100 %&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Fidelidad&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Rondas de revisión hasta aprobar&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;2&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;1 ronda; lo importante se corrigió y se comprobó a mano&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Calidad a la primera&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sugerencias levantadas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;17 (11 de producto y flujo, 6 sobre Claude)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;9 (4 de Bricks, 2 de diseño, 1 de flujo, 2 sobre Claude)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Aprendizaje por pantalla&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Intervenciones humanas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;4 preguntas · 1 aprobación rechazada&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Ninguna pregunta · 1 propuesta de Code Connect sin publicar&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Nivel de autonomía&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Tokens y tiempo de agentes&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;98,6 M · ≈ 45 min (todo con Opus 5.5)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;9,5 M hasta la revisión · ≈ 7 min de agentes (Sonnet y Opus)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Costo por pantalla&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;overflow=visible;" vertex="1" parent="1">
+     <mxGeometry x="40" y="973.6700000000001" width="880" height="194" as="geometry" />
+    </mxCell>
+    <mxCell id="v26" value="Registro de riesgos" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="960" y="945.6700000000001" width="900" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v27" value="&lt;table cellspacing=&quot;0&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;table-layout:fixed;width:900px;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:380px;&quot;&gt;Riesgo&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:520px;&quot;&gt;Control&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Props o valores inventados&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El catálogo es la autoridad; el revisor comprueba cada etiqueta contra él&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Inyección de instrucciones mediante texto de Figma o zeroheight&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El contenido es dato; el analista cita el texto sospechoso en la sección “Doubts”&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Cambio silencioso de la biblioteca compartida de Figma&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Control G5: los mapeos se proponen, nunca se publican sin aprobación&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sobrecosto o límite del plan a mitad de una ejecución&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Presupuesto, hook de consumo, una sesión por pantalla, rondas en modo verificación&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;La calidad cae tras cambiar de modelo&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Modelos fijados, prueba A/B en una pantalla ya medida, revisión trimestral&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;La documentación va por detrás del paquete instalado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Prevalece el catálogo; se regenera cuando cambia la versión&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Una salida sin revisar llega a los usuarios&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Revisor independiente más validación humana antes de liberar (G4, G6)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;overflow=visible;" vertex="1" parent="1">
+     <mxGeometry x="960" y="973.6700000000001" width="900" height="208" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="page4" name="4 · Casos de uso y modelos">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1152" math="0" shadow="0">
+   <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="v1" value="Casos de uso y selección de modelos" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="8" width="1200" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="v2" value="Qué problemas resuelve la fábrica, por qué canal, con qué agentes, skills y modelos. Los modelos del último cambio aún no se han medido: la próxima pantalla generada será la primera comparación." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;" vertex="1" parent="1">
+     <mxGeometry x="20" y="44" width="1860" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v3" value="Casos de uso" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="40" y="84" width="600" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v4" value="&lt;table cellspacing=&quot;0&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;table-layout:fixed;width:1820px;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:44px;&quot;&gt;#&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:230px;&quot;&gt;Caso de uso&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:130px;&quot;&gt;Estado&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:230px;&quot;&gt;Canal de entrada&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:360px;&quot;&gt;Agentes y skills&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:220px;&quot;&gt;Modelos&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:606px;&quot;&gt;Valor de negocio&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC1&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Generar una pantalla desde un frame de Figma&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Chat de Claude Code: /generate-screen &amp;lt;url&amp;gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;figma-analyst → bricks-mapper → construcción del orquestador → screen-reviewer&lt;br&gt;Skills: generate-screen, figma-design-to-code&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5: analista, revisor&lt;br&gt;Opus 5.5: mapeador, construcción&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Del diseño a una pantalla funcional con agentes: ≈ 7 min de agentes hasta la revisión en la pantalla 2 (flujo actual) frente a ≈ 45 min en la 1 (prueba); 94 a 96 % de las instancias con piezas de Bricks; textos idénticos al diseño.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC2&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Variantes responsivas&lt;/b&gt; a partir de frames hermanos (móvil, tablet)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El mismo chat, o un disparador desde Figma&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El analista lista los frames hermanos; el mapeador adapta los breakpoints; el revisor comprueba 375, 768 y 1280 px&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Igual que UC1&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El comportamiento responsivo deja de ser una propuesta del flujo y pasa a salir del diseño.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC3&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Detección y sincronización de cambios de diseño&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Rutina programada, o evento de cambio de archivo en Figma&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Analista (solo diferencias) + revisor en modo verificación; abre una propuesta, nunca un cambio silencioso&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5; evaluar Haiku 5.5 para las diferencias&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Las pantallas publicadas siguen fieles al diseño cuando este cambia.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC4&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Backlog de huecos del Design System&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Rutina programada, o al cerrar cada pantalla&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Agrega los “Gaps” y “Pending Code Connect” de los informes de /fabrica&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Una lista priorizada para el equipo de Bricks. Ejemplos: la falta del estado de solo lectura afectó a 8 de 24 instancias en la pantalla 1; el ancho fijo de bds-alert y el arranque contraído de bds-sidenav, en la 2.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC5&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Auditoría de accesibilidad y contenido&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Pull request, o chat&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;screen-reviewer + skills design:accessibility-review y design:ux-copy&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Se detectan problemas WCAG 2.1 AA y de tono antes de liberar; hoy solo hay comprobaciones básicas.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC6&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Publicar mapeos de Code Connect&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#ffe6cc;&quot;&gt;Implementado, solo con aprobación&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Aprobación en el chat&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Orquestador + skill figma-code-connect&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El modelo de la sesión&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sube la cobertura de Code Connect (71 % en la pantalla 1 y 69 % en la 2) para todas las pantallas siguientes. Cambia la biblioteca compartida de Figma, de ahí la aprobación.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC7&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Regresión al actualizar Bricks&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#fff2cc;&quot;&gt;Recomendado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;CI ante una nueva versión de @bricks/*&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;npm run bricks:catalog, repetir las pantallas de referencia, revisor en modo verificación&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Los cambios que rompen compatibilidad en el Design System se detectan antes de que los equipos publiquen.&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;UC8&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Reporte de costo, cobertura y calidad&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#d5e8d4;&quot;&gt;Implementado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Página /fabrica, compartida con negocio, producto y estrategia&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Hook SubagentStop + tools/consumo-claude.mjs; modal con el flujo animado&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Ninguno (script)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;La fábrica es auditable: tokens, minutos, cobertura y sugerencias por pantalla.&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;overflow=visible;" vertex="1" parent="1">
+     <mxGeometry x="40" y="112" width="1820" height="360" as="geometry" />
+    </mxCell>
+    <mxCell id="v5" value="Matriz de modelos" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="40" y="512" width="600" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v6" value="&lt;table cellspacing=&quot;0&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse;table-layout:fixed;width:1820px;font-size:11px;&quot;&gt;&lt;tr&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:190px;&quot;&gt;Rol&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:230px;&quot;&gt;Hoy&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:330px;&quot;&gt;Recomendación&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:330px;&quot;&gt;Por qué&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:360px;&quot;&gt;Medido: pantalla 1 (prueba, todo con Opus 5.5) · pantalla 2 (flujo actual)&lt;/th&gt;&lt;th style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;background:#eeeeee;width:380px;&quot;&gt;Revisar cuando&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Orquestador · construcción&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El de la sesión (Opus 5.5 en la P1, Sonnet 5.5 en la P2)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Mantener Opus 5.5&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Escribe el único código que se publica; un error cuesta rondas de revisión.&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;P1: 41,7 M de tokens (42 %) con los ajustes posteriores · P2: 5,1 M (Sonnet 5.5), hasta la revisión&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Una prueba A/B con Sonnet 5.5 en una pantalla sencilla da los mismos hallazgos con menos tokens&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Orquestador · cierre&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;El de la sesión&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Evaluar Sonnet 5.5&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;La ficha y el informe se redactan a partir de artefactos que ya existen.&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;No se mide aparte de la construcción (P1 y P2)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Cuando la tabla de consumo separe el cierre de la construcción&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;figma-analyst&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5, esfuerzo medio (antes Opus 5.5)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Mantener; evaluar Haiku 5.5 solo para diferencias de diseño&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Extracción y descripción, sin criterio de diseño.&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;P1: 1,3 M · 6,3 min · P2: 0,6 M · 1,5 min&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;La especificación omite componentes o assets en una pantalla ya medida&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;bricks-mapper&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Opus 5.5, esfuerzo medio&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Mantener Opus 5.5; ahorrar con bricks-pautas, no bajando de modelo. Probar un modelo más capaz (por ejemplo Fable 5.2) solo en pantallas con muchos huecos&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Decide las sustituciones donde Bricks no tiene la pieza; sus errores viajan a la construcción y la revisión.&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;P1: 17,1 M · 18,6 min · 88 llamadas · P2: 1,8 M · 3,5 min · 17 llamadas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Las personas eligen distinto que el mapeador ante los huecos&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;screen-reviewer&lt;/b&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5, esfuerzo medio; ronda 2 en modo verificación&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Mantener; usar Opus 5.5 solo en la ronda 1 si se escapan diferencias visuales&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Comprueba contra reglas explícitas y debe mostrar evidencia.&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;P1: 38,5 M (39 %) · 15,0 + 4,9 min; dos revisiones completas con Opus · P2: 1,9 M · 2,3 min, una ronda con Sonnet&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Aparece tras la liberación un defecto que la revisión debió detectar&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;&lt;b&gt;Rutinas&lt;/b&gt; (UC3, UC4, UC7)&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;No construidas&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Sonnet 5.5; Haiku 5.5 como candidato para diferencias mecánicas y agregaciones&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Tareas acotadas con comprobaciones claras.&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;No se midió&lt;/td&gt;&lt;td style=&quot;border:1px solid #bbbbbb;vertical-align:top;text-align:left;box-sizing:border-box;&quot;&gt;Tras las primeras ejecuciones&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;overflow=visible;" vertex="1" parent="1">
+     <mxGeometry x="40" y="540" width="1820" height="270" as="geometry" />
+    </mxCell>
+    <mxCell id="v7" value="Adónde fueron los tokens · pantalla 1 (prueba, todo con Opus 5.5)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="40" y="940" width="900" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v8" value="Orquestador: construcción + ajustes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="40" y="974" width="205" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v9" value="" style="rounded=0;fillColor=#f8cecc;strokeColor=#b85450;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="250" y="980" width="300" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="v10" value="&lt;b&gt;41,6 M&lt;/b&gt; · 42 %" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="558" y="974" width="105" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v11" value="&lt;i&gt;Palanca: Evaluar Sonnet para el cierre; una sesión por pantalla&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="668" y="974" width="420" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v12" value="Revisor: 2 rondas completas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="40" y="1022" width="205" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v13" value="" style="rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="250" y="1028" width="278" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="v14" value="&lt;b&gt;38,5 M&lt;/b&gt; · 39 %" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="536" y="1022" width="105" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v15" value="&lt;i&gt;Palanca: Sonnet + modo verificación en la ronda 2&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="668" y="1022" width="420" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v16" value="Mapeador" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="40" y="1070" width="205" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v17" value="" style="rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="250" y="1076" width="123" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="v18" value="&lt;b&gt;17,1 M&lt;/b&gt; · 17 %" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="381" y="1070" width="105" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v19" value="&lt;i&gt;Palanca: bricks-pautas para que no relea zeroheight&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="668" y="1070" width="420" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v20" value="Analista" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="40" y="1118" width="205" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v21" value="" style="rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;html=1;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="250" y="1124" width="9" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="v22" value="&lt;b&gt;1,3 M&lt;/b&gt; · 1 %" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="267" y="1118" width="105" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v23" value="&lt;i&gt;Palanca: Pasó a Sonnet 5.5&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="668" y="1118" width="420" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="v24" value="Pantalla 1: 98,6 M de tokens, 97 % contexto reutilizado. Pantalla 2 (flujo actual, Sonnet y Opus): 9,5 M hasta la revisión (analista 0,6 · mapeador 1,8 · revisor 1,9 · orquestador 5,1)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="40" y="1168" width="900" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="v25" value="Cómo elegir y cambiar un modelo" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="1110" y="940" width="750" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="v26" value="&lt;b&gt;Regla de selección.&lt;/b&gt; Valora cada tarea en tres ejes: necesidad de criterio, costo de un error y dificultad para deshacerlo. Bajo en los tres → Sonnet 5.5 (Haiku 5.5 para trabajo mecánico, por evaluar). Alto en cualquiera → Opus 5.5. El esfuerzo se mantiene en medio; súbelo solo si la evidencia muestra fallos." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+     <mxGeometry x="1110" y="970" width="750" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="v27" value="1 · Hipótesis&lt;br&gt;por qué ayuda el cambio" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="1110" y="1082" width="148" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="v28" value="2 · Prueba A/B&lt;br&gt;pantalla ya medida" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="1263" y="1082" width="148" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="v29" value="3 · Comparar&lt;br&gt;hallazgos, tokens, minutos" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="1416" y="1082" width="148" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="v30" value="4 · Pull request&lt;br&gt;archivo del agente + changelog" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="1569" y="1082" width="148" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="v31" value="5 · Registrar&lt;br&gt;modelo visible en /fabrica" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fontStyle=1;fontSize=11;fontColor=#222222;strokeWidth=1.5;align=center;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="1722" y="1082" width="148" height="64" as="geometry" />
+    </mxCell>
+    <mxCell id="v32" value="&lt;b&gt;Responsables.&lt;/b&gt; Propone: responsable de la plataforma de IA. Revisa: líder técnico. Seguridad opina cuando cambian herramientas o permisos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=11;" vertex="1" parent="1">
+     <mxGeometry x="1110" y="1158" width="750" height="44" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="page5" name="5 · AS-IS · distribución local">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="800" math="0" shadow="0">
+   <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="page5c1" value="AS-IS · distribución local, pasando archivos" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="8" width="1500" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c2" value="El flujo agéntico corre en el equipo de cada persona. Lo que produce son archivos y se entregan pasando esos archivos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;" vertex="1" parent="1">
+     <mxGeometry x="20" y="44" width="1500" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c3" value="&lt;b&gt;Persona del equipo&lt;/b&gt; · pega el enlace del frame de Figma en el chat de Claude Code, responde las dudas del flujo y aprueba lo que afecta a otros." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+     <mxGeometry x="20" y="100" width="1100" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c4" value="EQUIPO DE LA PERSONA (local)" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#fffdf5;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="180" width="1100" height="330" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c5" value="&lt;b&gt;Orquestador y 3 agentes&lt;/b&gt;&lt;br&gt;/generate-screen · figma-analyst · bricks-mapper · screen-reviewer&lt;br&gt;Agentes y skills en &lt;i&gt;.claude/&lt;/i&gt; · hook SubagentStop" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="40" y="230" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c6" value="&lt;b&gt;Modelos de Claude&lt;/b&gt;&lt;br&gt;Sonnet: analista y revisor · Opus: mapeador y construcción" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+     <mxGeometry x="580" y="230" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c7" value="&lt;b&gt;Fuentes conectadas por MCP&lt;/b&gt;&lt;br&gt;Figma (diseño y Code Connect) · zeroheight (guías de Bricks)&lt;br&gt;Registro privado de @bricks" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+     <mxGeometry x="40" y="330" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c8" value="&lt;b&gt;Vista previa y verificación&lt;/b&gt;&lt;br&gt;Navegador con la pantalla generada · Chrome headless para capturas" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+     <mxGeometry x="580" y="330" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c9" value="&lt;b&gt;App Angular con Bricks&lt;/b&gt; · &lt;i&gt;/pantallas&lt;/i&gt; (pantallas generadas) y &lt;i&gt;/fabrica&lt;/i&gt; (arquitectura e informe de cada pantalla)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="40" y="430" width="1060" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c10" value="&lt;b&gt;Salidas del flujo&lt;/b&gt;&lt;br&gt;• La pantalla: src/app/screens/&amp;lt;slug&amp;gt;/ y su registro en screens.registry.ts&lt;br&gt;• La ficha: docs/pantallas/&amp;lt;slug&amp;gt;.md · memoria curada: docs/bricks-notas.md y docs/bricks-pautas.md&lt;br&gt;• El informe de /fabrica: fabrica.data.ts · el consumo: docs/consumo/registro.jsonl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="20" y="530" width="1100" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c11" value="&lt;b&gt;Distribución · local&lt;/b&gt;&lt;br&gt;Se comparten los archivos del repositorio entre personas. La app y /fabrica se ven en el equipo de quien ejecutó el flujo (ng serve)." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+     <mxGeometry x="20" y="670" width="1100" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page5e12" value="pide una pantalla con el enlace del frame" style="endArrow=block;html=1;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="page5c3" target="page5c4">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="page5e13" value="escribe solo el orquestador" style="endArrow=block;html=1;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="page5c4" target="page5c10">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="page5e14" value="" style="endArrow=block;html=1;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="page5c10" target="page5c11">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="page5c15" value="&lt;b&gt;Cómo se distribuye&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Ejecución: en el equipo de cada persona&lt;br&gt;• Credenciales de Figma, zeroheight y registro: de cada persona&lt;br&gt;• Entrega: copia de archivos del repositorio&lt;br&gt;• Ver la app y /fabrica: en el equipo local&lt;br&gt;&lt;br&gt;&lt;b&gt;Componentes&lt;/b&gt;&lt;br&gt;Los mismos que en la vista TO-BE: orquestador, agentes, fuentes MCP, modelos, vista previa y app." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#fafafa;strokeColor=#c8c8c8;" vertex="1" parent="1">
+     <mxGeometry x="1150" y="100" width="370" height="650" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+ <diagram id="page6" name="6 · TO-BE 2027 · nube Google">
+  <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="800" math="0" shadow="0">
+   <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="page6c1" value="TO-BE 2027 · distribución en una aplicación en la nube del ecosistema Google" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+     <mxGeometry x="20" y="8" width="1500" height="34" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c2" value="Lo que cambia es dónde corre y cómo se entrega. El flujo agéntico, sus agentes, fuentes y salidas son los mismos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#222222;" vertex="1" parent="1">
+     <mxGeometry x="20" y="44" width="1500" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c3" value="&lt;b&gt;Persona del equipo&lt;/b&gt; · pega el enlace del frame de Figma en la aplicación, responde las dudas del flujo y aprueba lo que afecta a otros." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+     <mxGeometry x="20" y="100" width="1100" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c4" value="APLICACIÓN EN LA NUBE · ECOSISTEMA GOOGLE" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#f7fbff;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+     <mxGeometry x="20" y="180" width="1100" height="330" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c5" value="&lt;b&gt;Orquestador y 3 agentes&lt;/b&gt;&lt;br&gt;/generate-screen · figma-analyst · bricks-mapper · screen-reviewer&lt;br&gt;Agentes y skills en &lt;i&gt;.claude/&lt;/i&gt; · hook SubagentStop" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="40" y="230" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c6" value="&lt;b&gt;Modelos de Claude&lt;/b&gt;&lt;br&gt;Sonnet: analista y revisor · Opus: mapeador y construcción" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+     <mxGeometry x="580" y="230" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c7" value="&lt;b&gt;Fuentes conectadas por MCP&lt;/b&gt;&lt;br&gt;Figma (diseño y Code Connect) · zeroheight (guías de Bricks)&lt;br&gt;Registro privado de @bricks" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+     <mxGeometry x="40" y="330" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c8" value="&lt;b&gt;Vista previa y verificación&lt;/b&gt;&lt;br&gt;Navegador con la pantalla generada · Chrome headless para capturas" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+     <mxGeometry x="580" y="330" width="520" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c9" value="&lt;b&gt;App Angular con Bricks&lt;/b&gt; · &lt;i&gt;/pantallas&lt;/i&gt; (pantallas generadas) y &lt;i&gt;/fabrica&lt;/i&gt; (arquitectura e informe de cada pantalla)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+     <mxGeometry x="40" y="430" width="1060" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c10" value="&lt;b&gt;Salidas del flujo&lt;/b&gt;&lt;br&gt;• La pantalla: src/app/screens/&amp;lt;slug&amp;gt;/ y su registro en screens.registry.ts&lt;br&gt;• La ficha: docs/pantallas/&amp;lt;slug&amp;gt;.md · memoria curada: docs/bricks-notas.md y docs/bricks-pautas.md&lt;br&gt;• El informe de /fabrica: fabrica.data.ts · el consumo: docs/consumo/registro.jsonl" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+     <mxGeometry x="20" y="530" width="1100" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c11" value="&lt;b&gt;Distribución · nube&lt;/b&gt;&lt;br&gt;Se accede por una URL de la aplicación en la nube. Las salidas ya no se pasan como archivos entre personas." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+     <mxGeometry x="20" y="670" width="1100" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="page6e12" value="pide una pantalla con el enlace del frame" style="endArrow=block;html=1;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="page6c3" target="page6c4">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="page6e13" value="escribe solo el orquestador" style="endArrow=block;html=1;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="page6c4" target="page6c10">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="page6e14" value="" style="endArrow=block;html=1;strokeWidth=1.5;fontSize=10;" edge="1" parent="1" source="page6c10" target="page6c11">
+     <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="page6c15" value="&lt;b&gt;Cómo se distribuye&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Ejecución: en la nube de Google&lt;br&gt;• Credenciales de Figma, zeroheight y registro: gestionadas en la nube&lt;br&gt;• Entrega: acceso a la aplicación por URL&lt;br&gt;• Ver la app y /fabrica: desde la URL&lt;br&gt;&lt;br&gt;&lt;b&gt;Componentes&lt;/b&gt;&lt;br&gt;Los mismos que en la vista AS-IS: orquestador, agentes, fuentes MCP, modelos, vista previa y app.&lt;br&gt;&lt;br&gt;&lt;i&gt;Por definir: servicios concretos de Google, proyecto y región.&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fontColor=#222222;spacingLeft=8;spacingRight=6;spacingTop=4;spacingBottom=4;align=left;verticalAlign=top;strokeWidth=1.5;fillColor=#f7fbff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+     <mxGeometry x="1150" y="100" width="370" height="650" as="geometry" />
+    </mxCell>
+   </root>
+  </mxGraphModel>
+ </diagram>
+</mxfile>

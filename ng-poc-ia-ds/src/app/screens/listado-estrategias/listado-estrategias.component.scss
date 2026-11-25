@@ -1,0 +1,347 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+// ---- Marco: header de dashboard + sidenav (frame 12004:2667) ----
+
+.marco {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: $color-neutral-light;
+}
+
+.marco__header {
+  flex-shrink: 0;
+
+  @media (min-width: $breakpoint-md) {
+    padding-inline: $spacing-inline-xlarge;
+  }
+}
+
+.marco__acciones {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-medium;
+}
+
+.marco__notificaciones {
+  position: relative;
+  display: inline-flex;
+}
+
+.marco__badge {
+  position: absolute;
+  display: flex;
+  inset-block-start: $spacing-stack-nano + $border-width-thin;
+  inset-inline-end: $spacing-inline-nano + $border-width-thin;
+  pointer-events: none;
+}
+
+.marco__perfil {
+  display: flex;
+  align-items: center;
+  gap: $spacing-inline-nano;
+}
+
+.marco__usuario {
+  display: block;
+  padding: $border-width-thin;
+  line-height: 0;
+  white-space: nowrap;
+  --bds-label-color: #{$color-neutral-dark};
+}
+
+.marco__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: $icon-lg;
+  block-size: $icon-lg;
+  border-radius: $border-radius-circular;
+  background-color: $color-neutral-light;
+  --bds-glyphs-color: #{$color-neutral-dark};
+}
+
+.marco__separador {
+  block-size: $spacing-stack-large;
+  border-inline-start: $border-width-hairline solid $color-neutral-medium;
+}
+
+.marco__cuerpo {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: $spacing-inline-small;
+  padding-inline: $spacing-inline-xlarge;
+  padding-block-end: $spacing-stack-large;
+
+  @media (max-width: $breakpoint-md) {
+    padding-inline: 0;
+    gap: 0;
+  }
+}
+
+// ---- Contenido principal ----
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $spacing-stack-medium;
+  min-inline-size: 0;
+  padding: $spacing-stack-medium $spacing-inline-large;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-stack-small $spacing-inline-small;
+  }
+}
+
+.encabezado-pantalla {
+  display: flex;
+  align-items: center;
+
+  &__titulo {
+    margin: 0;
+    line-height: 0;
+    --bds-title-color: #{$color-neutral-darkest};
+  }
+}
+
+// ---- Tabs ----
+
+.seccion-tabs {
+  inline-size: 100%;
+
+  bds-tabs {
+    inline-size: 100%;
+  }
+}
+
+// ---- Chips ----
+
+.seccion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-inline-small;
+}
+
+.chip-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-stack-nano $spacing-inline-small;
+  border: $border-width-hairline solid $color-interactive2-medium;
+  border-radius: $border-radius-pill;
+  background-color: transparent;
+  color: $color-interactive2-medium;
+  font-family: inherit;
+  font-size: $font-size-medium;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: $color-interactive2-lightest;
+  }
+
+  &--activo {
+    background-color: $color-interactive2-medium;
+    color: $color-neutral-lightest;
+
+    &:hover {
+      background-color: $color-interactive2-dark;
+    }
+  }
+}
+
+// ---- Barra de búsqueda ----
+
+.barra-busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $spacing-inline-medium;
+
+  &__input {
+    inline-size: 100%;
+    max-inline-size: 454px;
+    min-inline-size: 260px;
+    flex: 1;
+  }
+
+  &__boton {
+    flex-shrink: 0;
+  }
+}
+
+// ---- Barra de acciones ----
+
+.barra-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-inline-small;
+}
+
+.boton-accion {
+  &--rojo {
+    --bds-button-secondary-border-color: #{$color-interactive-medium};
+    --bds-button-secondary-text-color: #{$color-interactive-dark};
+  }
+
+  &--gris {
+    --bds-button-secondary-border-color: #{$color-neutral-medium};
+    --bds-button-secondary-text-color: #{$color-neutral-dark};
+  }
+}
+
+// ---- Tarjeta con Tabla ----
+
+.tarjeta-tabla {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-small;
+  padding: $spacing-stack-small;
+  border-radius: $border-radius-large;
+  background-color: $color-neutral-lightest;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  &__header {
+    display: flex;
+    align-items: center;
+  }
+
+  &__titulo {
+    margin: 0;
+    line-height: 0;
+    --bds-subtitle-color: #{$color-neutral-darkest};
+  }
+}
+
+.contenedor-tabla {
+  inline-size: 100%;
+  overflow-x: auto;
+
+  bds-table {
+    display: block;
+    min-inline-size: 800px;
+  }
+}
+
+.header-row {
+  background-color: $color-neutral-light;
+  border-start-start-radius: $border-radius-small;
+  border-start-end-radius: $border-radius-small;
+}
+
+.col-checkbox {
+  inline-size: 48px;
+  min-inline-size: 48px;
+  max-inline-size: 48px;
+  justify-content: center;
+  align-items: center;
+}
+
+.col-sortable {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-inline-quark;
+  cursor: pointer;
+  user-select: none;
+  font-weight: $font-weight-bold;
+  color: $color-neutral-dark;
+  font-size: $font-size-small;
+
+  bds-glyphs {
+    --bds-glyphs-color: #{$color-neutral-dark};
+  }
+}
+
+.col-ceco {
+  inline-size: 120px;
+  min-inline-size: 100px;
+}
+
+.col-descripcion {
+  inline-size: 200px;
+  min-inline-size: 140px;
+}
+
+.col-sociedad {
+  inline-size: 100px;
+  min-inline-size: 90px;
+}
+
+.col-contacto {
+  flex: 1;
+  min-inline-size: 160px;
+}
+
+.enlace-ceco {
+  color: $color-interactive2-medium;
+  text-decoration: underline;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-small;
+  cursor: pointer;
+}
+
+.texto-celda {
+  color: $color-neutral-dark;
+  font-size: $font-size-small;
+}
+
+.persona-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-stack-quarck;
+
+  &__nombre {
+    color: $color-neutral-dark;
+    font-size: $font-size-small;
+    font-weight: $font-weight-medium;
+  }
+
+  &__correo {
+    color: $color-neutral-dark;
+    font-size: $font-size-small;
+  }
+}
+
+// ---- Pie de tabla / Paginación ----
+
+.pie-tabla {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-stack-small;
+  padding-block: $spacing-stack-nano;
+
+  &__mostrar {
+    display: flex;
+    align-items: center;
+    gap: $spacing-inline-small;
+  }
+
+  &__texto-mostrar {
+    --bds-label-color: #{$color-neutral-darkest};
+  }
+
+  &__select {
+    inline-size: 80px;
+  }
+
+  &__conteo {
+    --bds-label-color: #{$color-neutral-dark};
+  }
+
+  &__paginacion {
+    display: flex;
+    align-items: center;
+  }
+}

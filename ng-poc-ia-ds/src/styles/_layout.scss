@@ -1,0 +1,32 @@
+@use 'tokens' as *;
+
+// Rejilla de Bricks (Fundamentos › Layout):
+//   móvil   0–767 px    4 columnas, separación 16 px, margen 16 px
+//   tablet  768–1279 px 8 columnas, separación 24 px, margen 40 px
+// Los mixins contienen media queries: inclúyelos al final del bloque, después de las
+// declaraciones, para que Sass no avise de declaraciones mezcladas.
+
+// Márgenes laterales de página. En tablet coinciden con el padding de bds-hero con fondo (40 px)
+// y en escritorio con el de bds-hero «texto + imagen» (80 px), para que todo quede alineado.
+// Uso:  @use 'layout';  .mi-seccion { @include layout.page-gutter; }
+@mixin page-gutter {
+  box-sizing: border-box;
+  padding-inline: $spacing-inset-small;
+
+  @media (min-width: $breakpoint-md) {
+    padding-inline: $spacing-inset-xlarge;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding-inline: $spacing-inline-4xlarge;
+  }
+}
+
+// Separación entre columnas y filas de una rejilla de contenido.
+@mixin grid-gap {
+  gap: $spacing-inline-small;
+
+  @media (min-width: $breakpoint-md) {
+    gap: $spacing-inline-medium;
+  }
+}

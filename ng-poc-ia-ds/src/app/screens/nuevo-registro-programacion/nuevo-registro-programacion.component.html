@@ -1,0 +1,137 @@
+<!-- Frame 3508:11271 -->
+<div class="marco">
+  <!-- Header 3508:11272 (Code Connect: bds-header) -->
+  <bds-header class="marco__header" [url]="logo" width="142" height="32" (pressMenu)="alternarSidenav()">
+    <div class="marco__acciones">
+      @if (!esEscritorio()) {
+        <!-- Propuesta: abre el sidenav en tablet y móvil (bds-header solo muestra su icono a ≤ 360 px). -->
+        <bds-icon-button iconText="menu" aria-label="Abrir menú" background="ghost" size="medium" (click)="alternarSidenav()"></bds-icon-button>
+      }
+      <span class="marco__notificaciones">
+        <bds-icon-button
+          iconText="notifications"
+          aria-label="Notificaciones"
+          background="ghost"
+          size="medium"
+          (click)="abrirNotificaciones()"
+        ></bds-icon-button>
+        <bds-badge class="marco__badge" type="notification" [active]="true"></bds-badge>
+      </span>
+      <span class="marco__separador" aria-hidden="true"></span>
+      <span class="marco__perfil">
+        @if (!esMovil()) {
+          <bds-typography class="marco__usuario" variant="label_sm_medium_tight">{{ usuario }}</bds-typography>
+        }
+        <span class="marco__avatar" role="img" [attr.aria-label]="'Perfil de ' + usuario">
+          <bds-glyphs type="material" materialStyle="filled" name="person" size="md"></bds-glyphs>
+        </span>
+      </span>
+    </div>
+  </bds-header>
+
+  <!-- Frame 1000007504 -->
+  <div class="marco__cuerpo">
+    <!-- Sidenav 3508:11273 (Code Connect: bds-sidenav) -->
+    <bds-sidenav
+      #sidenav
+      variant="dashboard"
+      [defaultCollapsed]="sidenavContraido()"
+      [top]="80"
+      [navigationList]="navegacion"
+      buttonIconFooter="build_circle"
+      buttonTextFooter="Configuración"
+      copyright="© 2024 Nombre del proyecto. Todos los derechos reservados"
+      version="v.2.8.11"
+      (clickButtonFooter)="abrirConfiguracion()"
+    ></bds-sidenav>
+
+    <!-- Contenido 3508:11274 -->
+    <main class="contenido">
+      <header class="intro">
+        <h1 class="intro__titulo">
+          <bds-typography class="intro__texto-titulo" variant="title_desktop_sm"
+            >Nuevo registro de programación</bds-typography
+          >
+        </h1>
+        <p class="intro__parrafo">
+          <bds-typography class="intro__texto" variant="body_md_medium"
+            >¡Bienvenido al sistema de programación de ventas! Este módulo le permitirá gestionar y planificar sus
+            ventas de manera eficiente y organizada. Aquí podrá ingresar y actualizar información clave sobre sus
+            productos, clientes y transacciones.</bds-typography
+          >
+        </p>
+      </header>
+
+      <!-- Divider 3513:45185 (Code Connect: bds-divider) -->
+      <bds-divider variant="basic"></bds-divider>
+
+      <!-- box+Alert 3508:11278 -->
+      <form class="formulario" (submit)="$event.preventDefault()">
+        <!-- Frame 2 3508:11279 -->
+        <section class="seccion" aria-labelledby="titulo-datos">
+          <h2 id="titulo-datos" class="seccion__titulo">
+            <bds-typography class="seccion__texto" variant="subtitle_lg">Datos preliminares</bds-typography>
+          </h2>
+          <div class="seccion__fila seccion__fila--fecha-producto">
+            <bds-date-picker label="Nacimiento" size="md" [value]="fechaNacimiento"></bds-date-picker>
+            <bds-input-select
+              label="Producto"
+              placeholder="Selecciona el tipo"
+              size="lg"
+              [optionsList]="productos"
+            ></bds-input-select>
+          </div>
+          <div class="seccion__fila seccion__fila--volumen-repetir">
+            <bds-input-text label="Volumen requerido (m3)" placeholder="Volumen (m3)" size="lg"></bds-input-text>
+            <div class="repetir">
+              <bds-typography id="etiqueta-repetir" class="repetir__etiqueta" variant="label_xs_medium_tight"
+                >¿Repetir programación?</bds-typography
+              >
+              <bds-switch
+                size="medium"
+                textLeft="Sí"
+                textRight="No"
+                [checked]="true"
+                aria-labelledby="etiqueta-repetir"
+              ></bds-switch>
+            </div>
+          </div>
+        </section>
+
+        <!-- Frame 3 3508:11288 -->
+        <section class="seccion" aria-labelledby="titulo-observaciones">
+          <h2 id="titulo-observaciones" class="seccion__titulo">
+            <bds-typography class="seccion__texto" variant="subtitle_lg">Observaciones</bds-typography>
+          </h2>
+          <div class="observaciones">
+            <div class="observaciones__contacto">
+              <bds-input-text label="Persona de contacto" placeholder="Placeholder text" size="lg"></bds-input-text>
+              <bds-input-text label="Teléfono" placeholder="Ej. 987654321" size="lg"></bds-input-text>
+            </div>
+            <bds-textarea
+              class="observaciones__texto"
+              label="Label"
+              placeholder="Placeholder text"
+              helper="Helper text"
+              [maxlength]="180"
+              size="medium"
+              [row]="7"
+            ></bds-textarea>
+          </div>
+        </section>
+
+        <!-- Alert 3508:11295 -->
+        <bds-alert
+          class="formulario__aviso"
+          type="warning"
+          [showalert]="true"
+          [close]="true"
+          description="Recueda que cualquier observación con cambios en las características del producto no tendrá validez. Si requieres un producto distinto a los asignados, comunícate con tu asesor."
+        ></bds-alert>
+      </form>
+
+      <!-- Button 3512:2535 (Code Connect: bds-button) -->
+      <bds-button class="contenido__accion" variant="primary" size="large" text="Siguiente" (click)="siguiente()"></bds-button>
+    </main>
+  </div>
+</div>

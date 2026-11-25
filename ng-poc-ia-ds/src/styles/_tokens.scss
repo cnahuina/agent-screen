@@ -1,0 +1,4 @@
+// Punto único de entrada a los tokens de Bricks.
+// Para cambiar de marca, cambia aquí el archivo (pacas, isicom, digou, generic...).
+// Uso en cualquier SCSS del proyecto:  @use 'tokens' as *;
+@forward '@bricks/style-dictionary/build/scss/pacas';

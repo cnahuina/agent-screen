@@ -1,0 +1,9 @@
+@use 'tokens' as *;
+@use 'layout';
+
+:host {
+  display: flex;
+  justify-content: center;
+  padding-block: $spacing-stack-4xlarge;
+  @include layout.page-gutter;
+}

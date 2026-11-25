@@ -1,0 +1,74 @@
+@if (isDesktop()) {
+  <bds-hero
+    variant="secondary"
+    [hasBackground]="false"
+    [image]="desktopImage"
+    [headline]="hero.headline"
+    [subtitle]="hero.subtitle"
+    [primaryText]="hero.primaryText"
+    [secondaryText]="hero.secondaryText"
+    (primaryButtonClick)="openScreens()"
+    (secondaryButtonClick)="openDocs()"
+  ></bds-hero>
+} @else {
+  <bds-hero
+    [variant]="compactVariant()"
+    [hasBackground]="true"
+    [image]="compactImage"
+    [headline]="hero.headline"
+    [subtitle]="hero.subtitle"
+    [primaryText]="hero.primaryText"
+    [secondaryText]="hero.secondaryText"
+    (primaryButtonClick)="openScreens()"
+    (secondaryButtonClick)="openDocs()"
+  ></bds-hero>
+}
+
+<section class="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title" class="steps__title">Cómo se construye una pantalla</h2>
+
+  <ol class="steps__list">
+    @for (step of steps; track step.title) {
+      <li class="steps__item">
+        <bds-card class="steps__card" maxWidth="100%">
+          <bds-card-body>
+            <div class="steps__card-content">
+              <bds-glyphs
+                class="steps__icon"
+                type="material"
+                materialStyle="outlined"
+                size="lg"
+                [name]="step.icon"
+              ></bds-glyphs>
+              <div>
+                <h3 class="steps__card-title">{{ step.title }}</h3>
+                <p class="steps__card-text">{{ step.description }}</p>
+              </div>
+            </div>
+          </bds-card-body>
+        </bds-card>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="fabrica" aria-labelledby="fabrica-title">
+  <bds-card class="fabrica__card" maxWidth="100%">
+    <bds-card-body>
+      <div class="fabrica__contenido">
+        <div class="fabrica__texto">
+          <h2 id="fabrica-title" class="steps__title">Fábrica de pantallas Bricks</h2>
+          <p class="steps__card-text">
+            La arquitectura agéntica que genera las pantallas y, por cada una, su cobertura de Bricks, el tiempo de cada
+            agente y las sugerencias de mejora.
+          </p>
+          <p class="fabrica__resumen">
+            {{ ultimo.title }}: {{ ultimo.codeConnect }} de {{ ultimo.totalInstances }} instancias con Code Connect ·
+            {{ ultimo.directBricks + ultimo.composedBricks }} de {{ ultimo.totalInstances }} con Bricks
+          </p>
+        </div>
+        <bds-button text="Ver la fábrica" (click)="openFabrica()"></bds-button>
+      </div>
+    </bds-card-body>
+  </bds-card>
+</section>

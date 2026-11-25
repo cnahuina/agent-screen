@@ -1,0 +1,39 @@
+<bds-header class="shell__header" (pressMenu)="toggleMenu()">
+  @for (item of navItems; track item.path) {
+    <bds-header-item
+      role="link"
+      [value]="item.path"
+      [routerLink]="item.path"
+      routerLinkActive
+      #link="routerLinkActive"
+      [routerLinkActiveOptions]="{ exact: item.exact }"
+      [isActive]="link.isActive"
+      [attr.aria-current]="link.isActive ? 'page' : null"
+      (keydown.enter)="navigate(item.path)"
+    >
+      {{ item.label }}
+    </bds-header-item>
+  }
+</bds-header>
+
+<!-- En pantallas muy angostas bds-header oculta sus items y muestra el icono de menú. -->
+@if (menuOpen()) {
+  <nav class="shell__mobile-nav" aria-label="Navegación principal">
+    @for (item of navItems; track item.path) {
+      <a
+        class="shell__mobile-link"
+        [routerLink]="item.path"
+        routerLinkActive="shell__mobile-link--active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: item.exact }"
+        (click)="menuOpen.set(false)"
+      >
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+}
+
+<main class="shell__content">
+  <router-outlet />
+</main>

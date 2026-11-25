@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ng-poc-ia-ds",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "ng-poc-ia-ds", "start", "--", "--port", "4210"],
+      "port": 4210
+    }
+  ]
+}
