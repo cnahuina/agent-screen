@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zeroheight": {
+      "url": "https://mcp.zeroheight.com/brickspacasmayo/mcp"
+    },
+    "Figma Desktop": {
+      "url": "https://mcp.figma.com/mcp"
+    }
+  }
+}

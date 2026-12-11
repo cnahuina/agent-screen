@@ -2,7 +2,7 @@
 
 App Angular 19 en `ng-poc-ia-ds/`, construida con Bricks (`@bricks/ng-components` y los tokens de
 `@bricks/style-dictionary`, marca Pacasmayo). Las pantallas se generan desde Figma con la skill
-`/generate-screen <url-del-frame>`.
+`/generate-screen <url-del-frame>` (`.agents/skills/generate-screen/`).
 
 ## Comandos (desde `ng-poc-ia-ds/`)
 
@@ -11,11 +11,15 @@ App Angular 19 en `ng-poc-ia-ds/`, construida con Bricks (`@bricks/ng-components
 - `node tools/bricks-catalog.mjs show <tag...>` — API exacta de un componente de Bricks.
 - `node tools/bricks-catalog.mjs find <texto>` — busca componentes por nombre.
 - `npm run bricks:catalog` — regenera `docs/bricks-catalog.md` tras actualizar Bricks.
-- `node tools/consumo-claude.mjs resumen --desde <ISO>` — consumo de Claude (modelo, llamadas,
-  minutos y tokens) de agentes y orquestador. El hook `SubagentStop` de `.claude/settings.json`
-  registra cada agente en `docs/consumo/registro.jsonl`.
-- Vista previa: configuración `ng-poc-ia-ds` de `.claude/launch.json` (puerto 4210). El 4200 lo
-  usa el `ng serve` del usuario: no lo detengas.
+- `node tools/captura-pantalla.mjs <url> --ancho <px> [--tabs <n>]` — abre la página en Chrome
+  headless, guarda una captura de página completa y devuelve en JSON desborde horizontal,
+  encabezados, imágenes sin `alt`, errores de consola y de red y el orden de foco.
+- `node tools/consumo-agentes.mjs resumen --desde <ISO UTC>` — consumo de Antigravity (modelo,
+  llamadas, herramientas, minutos y tokens) del orquestador y de cada subagente, leído de los
+  transcripts de Antigravity. El hook `Stop` de `.agents/hooks.json` registra además cada bucle de
+  agente terminado en `docs/consumo/registro.jsonl`.
+- Vista previa: `npx ng serve --port 4210`, en segundo plano. El 4200 lo usa el `ng serve` del
+  usuario: no lo detengas ni lo uses.
 
 ## Fuentes de verdad
 
@@ -44,10 +48,13 @@ catálogo. Nunca uses una prop, un valor o un evento que el catálogo no liste.
 - `src/styles/` — `_tokens.scss` (marca activa) y `_layout.scss` (mixin `page-gutter`).
 - `docs/pantallas/<slug>.md` — ficha de cada pantalla generada.
 - `docs/architecture/agentic-architecture.drawio` — diagrama draw.io de toda la arquitectura agéntica
-  (6 páginas: arquitectura, flujo y decisiones, modelo de gobernanza, casos de uso y modelos, AS-IS local y TO-BE 2027 en la nube de Google). Ábrelo
-  con draw.io o diagrams.net.
-- `.claude/agents/` y `.claude/skills/` — agentes y skill del flujo, escritos en inglés; lo que se
-  entrega (textos de pantallas, fichas, informe de `/fabrica`) sigue en español.
+  (6 páginas: arquitectura, flujo y decisiones, modelo de gobernanza, casos de uso y modelos, AS-IS
+  local y TO-BE 2027 en la nube de Google). Ábrelo con draw.io o diagrams.net.
+- `.agents/` — el flujo para Google Antigravity: subagentes en `agents/`, skill en `skills/`, hook de
+  consumo en `hooks.json` y servidor MCP de zeroheight en `mcp_config.json`. Escritos en inglés; lo
+  que se entrega (textos de pantallas, fichas, informe de `/fabrica`) sigue en español.
+- `.claude/` y `CLAUDE.md` — el mismo flujo para Claude Code. Un cambio en un agente o en la skill
+  se hace en las dos versiones; las diferencias están en `ng-poc-ia-ds/docs/antigravity.md`.
 
 ## Marca (librería core)
 

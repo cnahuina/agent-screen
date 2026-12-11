@@ -21,12 +21,6 @@ describe('ListadoEstrategiasComponent', () => {
     const text = el.textContent ?? '';
     for (const expected of [
       'Administrador',
-      'Administración General',
-      'Traslados',
-      'API & APG',
-      'Liberación',
-      'Reporte usuario',
-      'Datos maestros',
       'Estrategias',
       'Cuentas sensibles',
       'Listado de estrategias',
@@ -46,6 +40,20 @@ describe('ListadoEstrategiasComponent', () => {
     ]) {
       expect(text).toContain(expected);
     }
+  });
+
+  // bds-tab has no slot: its text arrives through the `label` prop, not as projected content.
+  it('should show the tabs of the design, with "Traslados" active', () => {
+    const labels = [...el.querySelectorAll<HTMLBdsTabElement>('bds-tab')].map((tab) => tab.label);
+    expect(labels).toEqual([
+      'Administración General',
+      'Traslados',
+      'API & APG',
+      'Liberación',
+      'Reporte usuario',
+      'Datos maestros',
+    ]);
+    expect(el.querySelector<HTMLBdsTabsElement>('bds-tabs')?.selectedIndex).toBe(1);
   });
 
   it('should allow filtering and toggling checkboxes', () => {

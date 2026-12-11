@@ -1,29 +1,41 @@
 ---
 name: generate-screen
-description: Generates an Angular screen with the Bricks Design System from a Figma frame, using the Figma MCP, Code Connect and the zeroheight MCP, and publishes it at /pantallas. Use it when asked to generate, build or implement a screen from a Figma link.
-argument-hint: "<figma-frame-url> [slug]"
+description: >-
+  Generates an Angular screen with the Bricks Design System from a Figma frame, using the Figma MCP,
+  Code Connect and the zeroheight MCP, and publishes it at /pantallas. Use it when asked to generate,
+  build or implement a screen from a Figma link.
 ---
 
 # Generate a screen from Figma
 
-Arguments received: `$ARGUMENTS`
+Input: the URL of a Figma frame and, optionally, a slug. They come in the user's message, after
+`/generate-screen` or in their own words.
 
 You are the orchestrator. You coordinate three subagents and you build the screen yourself:
 
 | Phase | Who | Model | Input | Output |
 | --- | --- | --- | --- | --- |
-| 1. Design analysis | subagent `figma-analyst` | Sonnet | Frame URL | Design specification |
-| 2. Mapping to Bricks | subagent `bricks-mapper` | Opus | Specification | Build plan |
-| 3. Build | you | the session's | Build plan | Registered screen |
-| 4. Review | subagent `screen-reviewer` | Sonnet | `slug` + URL (+ findings) | Verdict and findings |
-| 5. Closing | you | the session's | Everything above | Screen fact sheet and report |
+| 1. Design analysis | subagent `figma-analyst` | Flash | Frame URL | Design specification |
+| 2. Mapping to Bricks | subagent `bricks-mapper` | Pro | Specification | Build plan |
+| 3. Build | you | the conversation's | Build plan | Registered screen |
+| 4. Review | subagent `screen-reviewer` | Flash | `slug` + URL (+ findings) | Verdict and findings |
+| 5. Closing | you | the conversation's | Everything above | Screen fact sheet and report |
 
-Each agent's model is in its file (`model:` and `effort:`). Opus is reserved for mapping, where the
-substitution decisions are made; reading the design and reviewing do not need it. Do not change it
-when launching them unless the user asks.
+Each agent's model is in its file (`model:` in `.agents/agents/<name>.md`). Pro is reserved for
+mapping, where the substitution decisions are made; reading the design and reviewing do not need it.
+Do not change it when launching them unless the user asks.
 
-Each subagent is launched with the agent tool using its name as the type. If they are not available
-in this session, run the phase yourself following its file in `.claude/agents/` to the letter.
+## How to launch a subagent
+
+- Use the `invoke_subagent` tool with the agent's name as its type (`figma-analyst`,
+  `bricks-mapper`, `screen-reviewer`).
+- The subagent works on this same checkout: the analyst downloads the assets into it and the
+  reviewer builds it. Never give it a workspace of its own (branch or worktree).
+- **The prompt starts with the line `[agent: <name>]`**, followed by its input. That line is how
+  `tools/consumo-agentes.mjs` tells which agent each conversation belongs to: do not omit it.
+- Launch a new subagent for every round; do not reuse one with messages.
+- Its final message is its output. If the custom agents or `invoke_subagent` are not available in
+  this conversation, run the phase yourself following `.agents/agents/<name>.md` to the letter.
 
 Language: these instructions are in English. Everything that ships stays in Spanish, as in the
 design: the screen's texts, the fact sheets in `docs/pantallas/`, the report in
@@ -34,23 +46,27 @@ are internal and may be in English; design texts are always quoted as they are.
 
 1. **URL.** It must point to a specific frame (`...?node-id=...`). If it is missing or has no
    `node-id`, ask for it and do not go on.
-2. **Catalog up to date.** In `ng-poc-ia-ds/`, compare the version on the first useful line of
+2. **MCP servers.** The flow needs the `figma` server (Figma plugin for Antigravity) and the
+   `zeroheight` server (`.agents/mcp_config.json`) connected and signed in. If one is missing or
+   asks for authentication, tell the user before launching any agent.
+3. **Catalog up to date.** In `ng-poc-ia-ds/`, compare the version on the first useful line of
    `docs/bricks-catalog.md` with the one in `node_modules/@bricks/ng-components/package.json`. If
    they differ or the file does not exist, run `npm run bricks:catalog`.
-3. **Conventions.** Read `CLAUDE.md` and `ng-poc-ia-ds/docs/bricks-notas.md`.
-4. **One session per screen.** If this conversation already carries other work (another screen,
-   changes to the app), propose to the user generating the screen in a new session: every call
-   drags the whole accumulated context, and on the first screen 97 % of the tokens were reused
-   context.
-5. **Expected consumption.** One screen cost about 98 M tokens with everything on Opus. If you can
-   check the plan's usage and little margin is left in the current window, warn before launching
-   agents: the limit cut the first screen's review in half.
-6. **Brand (core library).** Bricks is multi-brand: the same component renders with the tokens and
+4. **Conventions.** `AGENTS.md` is already in your rules; read `ng-poc-ia-ds/docs/bricks-notas.md`.
+5. **One conversation per screen.** If this conversation already carries other work (another
+   screen, changes to the app), propose to the user generating the screen in a new conversation:
+   every call drags the whole accumulated context, and on the first screen 97 % of the tokens were
+   reused context.
+6. **Expected consumption.** In Claude Code a screen cost between 9.5 M and 98 M tokens. If you can
+   see the remaining quota of the models and little is left, warn before launching agents: the limit
+   cut the first screen's review in half.
+7. **Brand (core library).** Bricks is multi-brand: the same component renders with the tokens and
    look of one brand (`BricksBrands`: `pacasmayo`, `ayu`, `isicom`, `satelite`, `cantera`, `digou`,
    `pentagono`, `makers-spring`, `generic`, `construyex`, `construyep`, `makers-summer`, `bilder`,
    `sig360`, `mantis`, `mezcla`). If the user's request names it, note it; otherwise it is detected
    in Phase 1. Nothing is built before the brand is confirmed.
-7. **Start time.** Note the UTC start time (`date -u +%Y-%m-%dT%H:%M:%S`): it is used to measure
+8. **Start time.** Note the UTC start time
+   (`node -e "console.log(new Date().toISOString().slice(0, 19))"`): it is used to measure
    consumption at closing.
 
 ## Phase 1 — Design analysis
@@ -82,8 +98,8 @@ The analyst's "Brand evidence" section lists what the design says about the bran
 ## Phase 2 — Mapping to Bricks
 
 Launch `bricks-mapper` and pass it the **complete** specification, without summarizing it, plus the
-confirmed brand (id and SCSS file). It
-already has in `docs/bricks-pautas.md` the zeroheight guidelines for previously used components.
+confirmed brand (id and SCSS file). It already has in `docs/bricks-pautas.md` the zeroheight
+guidelines for previously used components.
 
 Review its "Gaps" section. If a gap forces a choice between alternatives with a different visible
 result, ask the user. If there is only one reasonable alternative, take it and record it.
@@ -118,11 +134,14 @@ Build rules:
 - Do not touch `layout/`, `pages/` or the shared styles unless the plan requires it; if it does,
   say so in the report.
 
-When finished, run `npx ng build` yourself before asking for the review.
+When finished, run `npx ng build` yourself before asking for the review. To look at the screen
+yourself, use `node tools/captura-pantalla.mjs http://localhost:4210/pantallas/<slug>` with the app
+served on port 4210 (`npx ng serve --port 4210` in the background); never use or stop port 4200.
 
 ## Phase 4 — Review
 
-Launch `screen-reviewer` with the `slug`, the URL and the confirmed brand. Do not tell it how you built the screen.
+Launch `screen-reviewer` with the `slug`, the URL and the confirmed brand. Do not tell it how you
+built the screen.
 
 - Fix every `blocking` and `important` finding and launch the review again **in verification
   mode**: pass it the `slug`, the URL and the findings table from the previous round. It only checks
@@ -145,21 +164,21 @@ Launch `screen-reviewer` with the `slug`, the URL and the confirmed brand. Do no
    - verdict of the last review.
 2. **Factory.** Add the screen's report to `SCREEN_REPORTS` in
    `src/app/pages/fabrica/fabrica.data.ts` (coverage over the frame's component instances, duration
-   of each agent from its end notification, verified, open and suggestions). It is what is shown at
-   `/fabrica`. It also includes each participant's model (`model`), Claude's consumption (`tokens`)
-   and suggestions with area `'Claude'` on how to spend less or work better with the model.
-   Consumption is not computed by hand: the `SubagentStop` hook records each agent in
-   `docs/consumo/registro.jsonl` and
-   `node tools/consumo-claude.mjs resumen --desde <start time>` gives the table (agents and
-   orchestrator, with model, calls, minutes and tokens) and the `tokens:` block ready to paste.
-   Copy that table to the fact sheet too.
+   of each agent, verified, open and suggestions). It is what is shown at `/fabrica`. It also
+   includes each participant's model (`model`), the consumption (`tokens`) and suggestions with area
+   `'Antigravity'` on how to spend less or work better with the models. Consumption is not computed
+   by hand: `node tools/consumo-agentes.mjs resumen --desde <start time>` (from `ng-poc-ia-ds/`)
+   reads the Antigravity transcripts of the orchestrator and of every subagent whose prompt started
+   with `[agent: <name>]`, and gives the table (model, calls, tools, minutes and tokens) and the
+   `tokens:` block ready to paste. The `Stop` hook of `.agents/hooks.json` also records each
+   finished agent loop in `docs/consumo/registro.jsonl`. Copy that table to the fact sheet too.
 3. **Notes.** If a Bricks behavior was verified during the flow that was not in
    `docs/bricks-notas.md`, add it. Add the mapper plan's "New guidelines" section to
    `docs/bricks-pautas.md`, so the next screen does not read those zeroheight pages again.
 4. **Code Connect.** If the plan carries "Pending Code Connect", show the user the table of proposed
    mappings (Figma node → `bds-*` tag) and ask whether they want to save them. Publishing them
    modifies the Figma library for the whole team: only with their explicit approval, first loading
-   the `figma-code-connect` skill, with `get_code_connect_suggestions` and then
+   the `figma-code-connect` skill (Figma plugin), with `get_code_connect_suggestions` and then
    `send_code_connect_mappings` (label `Web Components`).
 5. **Report to the user.** What was generated and where to see it, which parts come from Code
    Connect and which from name mapping, gaps, pending items and what could not be verified. No

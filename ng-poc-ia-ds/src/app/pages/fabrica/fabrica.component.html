@@ -386,7 +386,7 @@
             }
           </ul>
 
-          <h4 class="informe__seccion">Sugerencias sobre el uso de Claude</h4>
+          <h4 class="informe__seccion">Sugerencias sobre el uso de {{ platformOf(report) }}</h4>
           <ul class="sugerencias sugerencias--claude">
             @for (s of suggestionsFor(report, true); track s.title) {
               <li class="sugerencia">

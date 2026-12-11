@@ -9,6 +9,8 @@ import { SCREEN_REPORTS, ScreenReport, Source, SOURCES, STAGES, Suggestion, Toke
 const TIME_SCALE_MINUTES = 20;
 /** Tiempo que cada etapa queda seleccionada al recorrer el flujo. */
 const TOUR_STEP_MS = 3500;
+/** Las sugerencias de estas áreas tratan de la plataforma de agentes, no del producto. */
+const isPlatformArea = (area: string): boolean => area === 'Claude' || area === 'Antigravity';
 
 @Component({
   selector: 'app-fabrica',
@@ -151,12 +153,17 @@ export class FabricaComponent {
   }
 
   tagVariant(area: string): 'critical' | 'informative' | 'success' | 'warning' {
-    return area === 'Bricks' ? 'critical' : area === 'Diseño' ? 'informative' : area === 'Claude' ? 'warning' : 'success';
+    return area === 'Bricks' ? 'critical' : area === 'Diseño' ? 'informative' : isPlatformArea(area) ? 'warning' : 'success';
   }
 
-  /** Sugerencias para el producto (Bricks, diseño y flujo) o solo las que tratan del uso de Claude. */
-  suggestionsFor(report: ScreenReport, claude: boolean): Suggestion[] {
-    return report.suggestions.filter((s) => (s.area === 'Claude') === claude);
+  /** Sugerencias para el producto (Bricks, diseño y flujo) o solo las que tratan de la plataforma de agentes. */
+  suggestionsFor(report: ScreenReport, platform: boolean): Suggestion[] {
+    return report.suggestions.filter((s) => isPlatformArea(s.area) === platform);
+  }
+
+  /** Plataforma de agentes con la que se generó la pantalla: Antigravity si sus sugerencias lo dicen; si no, Claude. */
+  platformOf(report: ScreenReport): string {
+    return report.suggestions.some((s) => s.area === 'Antigravity') ? 'Antigravity' : 'Claude';
   }
 
   // ---- Consumo de Claude ----

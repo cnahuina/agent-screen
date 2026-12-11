@@ -59,7 +59,8 @@ export interface TokenUsage {
 }
 
 export interface Suggestion {
-  area: 'Bricks' | 'Diseño' | 'Flujo' | 'Claude';
+  /** `Claude` o `Antigravity`: sugerencias sobre la plataforma de agentes con la que se generó la pantalla. */
+  area: 'Bricks' | 'Diseño' | 'Flujo' | 'Claude' | 'Antigravity';
   title: string;
   text: string;
   /** Cómo se aplicó, si ya se aplicó en el flujo. */

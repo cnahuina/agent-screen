@@ -2,7 +2,7 @@ import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testin
 import { provideRouter } from '@angular/router';
 
 import { FabricaComponent } from './fabrica.component';
-import { STAGES } from './fabrica.data';
+import { ScreenReport, STAGES } from './fabrica.data';
 
 describe('FabricaComponent', () => {
   let fixture: ComponentFixture<FabricaComponent>;
@@ -107,6 +107,21 @@ describe('FabricaComponent', () => {
     const claude = report.querySelectorAll('.sugerencias--claude .sugerencia');
     expect(claude.length).toBeGreaterThan(0);
     expect(report.querySelector('.sugerencias:not(.sugerencias--claude)')?.textContent).not.toContain('Claude');
+  });
+
+  it('should group the Antigravity suggestions of a report with the agent platform ones', () => {
+    const report = {
+      suggestions: [
+        { area: 'Bricks', title: 'A', text: '' },
+        { area: 'Antigravity', title: 'B', text: '' },
+      ],
+    } as ScreenReport;
+
+    expect(component.suggestionsFor(report, true).map((s) => s.title)).toEqual(['B']);
+    expect(component.suggestionsFor(report, false).map((s) => s.title)).toEqual(['A']);
+    expect(component.platformOf(report)).toBe('Antigravity');
+    expect(component.tagVariant('Antigravity')).toBe('warning');
+    expect(el.querySelector('.sugerencias--claude')?.previousElementSibling?.textContent).toContain('uso de Claude');
   });
 
   it('should show the Claude model of each stage and which suggestions are already applied', () => {

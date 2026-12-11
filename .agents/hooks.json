@@ -1,0 +1,11 @@
+{
+  "consumo-agentes": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ../ng-poc-ia-ds/tools/consumo-agentes.mjs hook",
+        "timeout": 30
+      }
+    ]
+  }
+}
